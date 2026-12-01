@@ -186,7 +186,7 @@ Coverage includes:
 ```
 projects/admin/        Admin SPA (Angular 21, standalone components, signals, lazy pages); see its README
 projects/site/         Public website (Angular 21, pre-rendered and hydrated); legacy/ is its parity reference
-api/index.ts           The single Vercel Function (vercel.json rewrites /api/* to it); routes everything under /api to server/
+api/index.ts           The single Vercel Function (vercel.json routes /api/* to it); routes everything under /api to server/
 server/
   app.ts, http.ts      Router, security headers, errors
   db.ts, migrate.ts    PostgreSQL (pg) / PGlite, forward-only migrations
