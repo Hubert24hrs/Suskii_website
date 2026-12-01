@@ -1,13 +1,11 @@
-import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Db } from '../server/db.js';
 import { runScheduledPublishing } from '../server/cms/service.js';
-import { renderSitePages } from '../server/cms/site.js';
+import { publishedSiteData } from '../server/cms/site-data.js';
 import { as, call, createAdmin, createSuperAdmin, freshDb, login, type Session } from './helpers.js';
 
 let db: Db;
 let owner: Session, editor: Session, reviewer: Session;
-const template = readFileSync('index.html', 'utf8');
 const news = (title: string) => ({ title, summary: 'Short summary.', body: '<p>Article body</p>', date: '2026-03-01', author: '', seoTitle: '', seoDescription: '', cover: null });
 
 beforeAll(async () => {
@@ -21,6 +19,19 @@ beforeAll(async () => {
     [owner, editor, reviewer] = await Promise.all([login('owner@suskii.test'), login('editor@suskii.test'), login('reviewer@suskii.test')]);
 });
 
+
+/** What the public website renders, from the same data the Angular build pre-renders. */
+async function publicSite() {
+    const d = await publishedSiteData(db);
+    return {
+        home: JSON.stringify(d.content),
+        news: d.news,
+        jobs: d.jobs,
+        flags: d.flags,
+        article: (key: string) => d.news.find((n) => n.key === key),
+    };
+}
+
 async function sectionId(key: string): Promise<string> {
     return (await db.one<{ id: string }>(`SELECT id FROM cms_entries WHERE collection = 'section' AND key = $1`, [key]))!.id;
 }
@@ -32,23 +43,23 @@ describe('editorial workflow', () => {
         const saved = await as(editor)('PUT', `/api/cms/entries/${id}`, { data: { ...entry.draft, eyebrow: 'Draft badge text' }, version: entry.version });
         expect(saved.status).toBe(200);
         expect(saved.body.entry.status).toBe('draft');
-        let pages = await renderSitePages(db, template);
-        expect(pages.get('/')).not.toContain('Draft badge text');
+        let site = await publicSite();
+        expect(site.home).not.toContain('Draft badge text');
 
         expect((await as(editor)('POST', `/api/cms/entries/${id}/publish`)).status).toBe(403);
         expect((await as(editor)('POST', `/api/cms/entries/${id}/submit`)).body.entry.status).toBe('pending_review');
         expect((await as(editor)('POST', `/api/cms/entries/${id}/approve`)).status).toBe(403);
         expect((await as(reviewer)('POST', `/api/cms/entries/${id}/approve`)).body.entry.status).toBe('approved');
         expect((await as(reviewer)('POST', `/api/cms/entries/${id}/publish`)).status).toBe(403);
-        pages = await renderSitePages(db, template);
-        expect(pages.get('/')).not.toContain('Draft badge text');
+        site = await publicSite();
+        expect(site.home).not.toContain('Draft badge text');
 
         const pub = await as(owner)('POST', `/api/cms/entries/${id}/publish`);
         expect(pub.status).toBe(200);
         expect(pub.body.entry.status).toBe('published');
         expect(pub.body.rebuild.triggered).toBe(false); // no deploy hook configured in tests
-        pages = await renderSitePages(db, template);
-        expect(pages.get('/')).toContain('Draft badge text');
+        site = await publicSite();
+        expect(site.home).toContain('Draft badge text');
     });
 
     it('a reviewer can send content back with a note', async () => {
@@ -81,17 +92,16 @@ describe('editorial workflow', () => {
         expect((await as(editor)('POST', '/api/cms/entries', { collection: 'news', slug: 'launch', data: news('Again') })).status).toBe(409);
         expect((await as(editor)('POST', '/api/cms/entries', { collection: 'news', slug: 'Bad Slug!', data: news('x') })).status).toBe(400);
         const id = created.body.entry.id;
-        let pages = await renderSitePages(db, template);
-        expect(pages.has('/news/launch/')).toBe(false);
+        let site = await publicSite();
+        expect(site.article('launch')).toBeUndefined();
         expect((await as(owner)('POST', `/api/cms/entries/${id}/publish`)).status).toBe(200);
-        pages = await renderSitePages(db, template);
-        expect(pages.get('/news/launch/')).toContain('We launched');
-        expect(pages.get('/news/')).toContain('/news/launch/');
-        expect(pages.get('/careers/')).toContain('no open roles'); // linked from the footer, so it must exist
-        expect(pages.get('/')).toContain('href="/news/"');
+        site = await publicSite();
+        expect(site.article('launch')?.data.title).toBe('We launched');
+        expect(site.flags.newsCount).toBe(1); // the homepage footer links to /news/
+        expect(site.jobs).toEqual([]); // /careers/ is still generated (empty state) because News exists
         expect((await as(owner)('POST', `/api/cms/entries/${id}/unpublish`)).status).toBe(200);
-        pages = await renderSitePages(db, template);
-        expect(pages.has('/news/launch/')).toBe(false);
+        site = await publicSite();
+        expect(site.article('launch')).toBeUndefined();
         expect((await as(owner)('POST', `/api/cms/entries/${id}/archive`)).body.entry.status).toBe('archived');
         expect((await as(editor)('PUT', `/api/cms/entries/${id}`, { data: news('x') })).status).toBe(400);
         expect((await as(owner)('POST', `/api/cms/entries/${id}/restore`)).body.entry.status).toBe('draft');
@@ -106,8 +116,7 @@ describe('editorial workflow', () => {
         expect(await runScheduledPublishing(db)).toBe(0);
         await db.query(`UPDATE cms_entries SET publish_at = now() - interval '1 minute' WHERE id = $1`, [id]);
         expect(await runScheduledPublishing(db)).toBe(1);
-        const pages = await renderSitePages(db, template);
-        expect(pages.get('/news/scheduled/')).toContain('Scheduled story');
+        expect((await publicSite()).article('scheduled')?.data.title).toBe('Scheduled story');
     });
 
     it('restores an earlier revision as a new draft without touching the live site', async () => {
@@ -117,7 +126,7 @@ describe('editorial workflow', () => {
         const restored = await as(owner)('POST', `/api/cms/entries/${id}/restore-revision`, { revisionId: first.id });
         expect(restored.body.entry.status).toBe('draft');
         expect(restored.body.entry.draft.eyebrow).toBe('The SUSKII ecosystem');
-        expect((await renderSitePages(db, template)).get('/')).toContain('Draft badge text');
+        expect((await publicSite()).home).toContain('Draft badge text');
     });
 
     it('homepage sections cannot be deleted or archived', async () => {
@@ -126,13 +135,21 @@ describe('editorial workflow', () => {
         expect((await as(owner)('POST', `/api/cms/entries/${id}/archive`)).status).toBe(400);
     });
 
-    it('preview requires a session and is marked noindex', async () => {
+    it('preview requires a session, shows the draft over the published site, and is never indexed', async () => {
         const id = await sectionId('home.hero');
         expect((await call('GET', `/api/cms/preview/${id}`)).status).toBe(401);
-        const res = await call('GET', `/api/cms/preview/${id}`, { cookie: owner.cookie });
-        expect(res.status).toBe(200);
-        expect(res.text).toContain('noindex');
-        expect(res.text).toContain('Preview');
+        expect((await call('GET', `/api/cms/preview-data/${id}`)).status).toBe(401);
+        const redirect = await call('GET', `/api/cms/preview/${id}`, { cookie: owner.cookie });
+        expect(redirect.status).toBe(302);
+        expect(redirect.headers.get('location')).toBe(`/cms-preview/${id}`);
+        const entry = (await as(owner)('GET', `/api/cms/entries/${id}`)).body.entry;
+        await as(owner)('PUT', `/api/cms/entries/${id}`, { data: { ...entry.draft, eyebrow: 'Only in the preview' }, version: entry.version });
+        const data = await call('GET', `/api/cms/preview-data/${id}`, { cookie: owner.cookie });
+        expect(data.status).toBe(200);
+        expect(data.headers.get('x-robots-tag')).toMatch(/noindex/);
+        expect(data.body.preview).toMatchObject({ kind: 'section', key: 'home.hero' });
+        expect(data.body.content['home.hero'].eyebrow).toBe('Only in the preview');
+        expect((await publicSite()).home).not.toContain('Only in the preview');
     });
 
     it('records every content action in the audit log', async () => {

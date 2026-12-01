@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <title>Engineer — SUSKII</title>
+    <meta name="description" content="Build things.">
+    <meta name="theme-color" content="#0A0F24">
+    <link rel="canonical" href="https://suskii-website.vercel.app/careers/engineer/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SUSKII">
+    <meta property="og:title" content="Engineer">
+    <meta property="og:description" content="Build things.">
+    <meta property="og:url" content="https://suskii-website.vercel.app/careers/engineer/">
+    <meta property="og:image" content="https://suskii-website.vercel.app/assets/og/suskii-ecosystem.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/styles.css?v=2.7.0">
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+    <header class="site-header site-header--solid" id="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/" aria-label="SUSKII home">
+                <img class="brand__mark" src="/assets/brand/suskii-logo-sm.webp" alt="" width="99" height="112">
+                <span class="brand__word">SUSKII</span>
+            </a>
+            <a class="btn btn--dark btn--sm site-header__end" href="/#platforms">Our Platforms</a>
+        </div>
+    </header>
+    <main id="main" class="legal content-page">
+        <div class="container">
+            <article class="article">
+                <a class="legal__back" href="/careers/"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>All roles</a>
+                <h1>Engineer</h1>
+                <p class="legal__updated">Tech · Kigali · Full-time</p>
+                <div class="legal__body article__body">
+<p>Role</p>
+                </div>
+                <section class="apply" aria-labelledby="apply-title">
+                    <h2 id="apply-title">Apply for this role</h2>
+                    <form class="contact-form" action="/api/public/applications" method="post" enctype="multipart/form-data" data-apply-form>
+                        <input type="hidden" name="job" value="engineer">
+                        <div class="contact-form__grid">
+                            <label class="field"><span>Full name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+                            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                            <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+                            <label class="field"><span>LinkedIn or portfolio (optional)</span><input name="profileUrl" type="url" maxlength="500" placeholder="https://"></label>
+                            <label class="field field--wide"><span>Cover letter</span><textarea name="coverLetter" rows="6" maxlength="6000"></textarea></label>
+                            <label class="field field--wide"><span>CV (PDF, max 4 MB)</span><input name="resume" type="file" accept="application/pdf" required></label>
+                            <label class="contact-form__trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                        </div>
+                        <div class="contact-form__actions">
+                            <button class="btn btn--dark" type="submit">Submit application</button>
+                            <p class="contact-form__status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+                
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer site-footer--compact">
+        <div class="container">
+            <div class="site-footer__bottom">
+                <p>© <span data-year>2026</span> SUSKII. All rights reserved.</p>
+                <ul class="site-footer__legal">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/news/">News</a></li>
+                    <li><a href="/careers/">Careers</a></li>
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/main.js?v=2.7.0" defer></script>
+</body>
+</html>

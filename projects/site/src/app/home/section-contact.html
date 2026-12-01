@@ -1,0 +1,54 @@
+
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Contact</p>
+                    <h2 class="section-title" id="contact-title">{{ c.t('site.contact.title') }}</h2>
+                </header>
+                <div class="contact__grid">
+                    <a class="contact-card reveal" [attr.href]="c.fmt(attrs[0])">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+                        <span class="contact-card__label">Email</span>
+                        <strong>{{ c.t('site.contact.email') }}</strong>
+                        <span class="contact-card__hint">{{ c.t('site.contact.emailHint') }}</span>
+                    </a>
+                    <a class="contact-card reveal" target="_blank" rel="noopener" [attr.href]="c.fmt(attrs[1])">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+                        <span class="contact-card__label">Office</span>
+                        <strong>{{ c.t('site.contact.officeTitle') }}</strong>
+                        <span class="contact-card__hint">{{ c.t('site.contact.officeHint') }}</span>
+                    </a>
+                    <div class="contact-card contact-card--social reveal">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+                        <span class="contact-card__label">Follow SUSKII</span>
+                        <ul class="social">@for (s of c.social(); track s.key) {
+                        <li><a [attr.href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="'SUSKII on ' + s.label"><svg class="icon icon--sm" aria-hidden="true"><use [attr.href]="'#i-' + s.key"/></svg></a></li>}
+                    </ul>
+                    </div>
+                </div>
+                <div>@if (c.flags().contactForm) {
+                <form class="contact-form reveal" action="/api/public/inquiries" method="post" data-contact-form novalidate app-enhanced-form>
+                    <h3 class="contact-form__title">Send us a message</h3>
+                    <div class="contact-form__grid">
+                        <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+                        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                        <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+                        <label class="field"><span>Topic</span>
+                            <select name="topic">
+                                <option value="general">General</option>
+                                <option value="marketplace">SUSKII Marketplace</option>
+                                <option value="errands">SUSKII Errands</option>
+                                <option value="travel_tour">SUSKII Travel &amp; Tours</option>
+                                <option value="partnership">Partnerships</option>
+                                <option value="press">Press</option>
+                            </select>
+                        </label>
+                        <label class="field field--wide"><span>Message</span><textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+                        <label class="contact-form__trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <div class="contact-form__actions">
+                        <button class="btn btn--dark" type="submit">Send message</button>
+                        <p class="contact-form__status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>}</div>
+            </div>
+        

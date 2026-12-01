@@ -1,0 +1,10 @@
+[
+  [
+    "mailto:{site.contact.email}",
+    "mailto:support@suskii.com"
+  ],
+  [
+    "{site.contact.mapsUrl}",
+    "https://www.google.com/maps/search/?api=1&amp;query=Kigali%20Kisimenti%2C%20Opposite%20Jollof%20Kigali"
+  ]
+]

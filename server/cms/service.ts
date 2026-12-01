@@ -259,6 +259,12 @@ export async function triggerRebuild(db: Db, reason: string): Promise<{ triggere
     const url = deployHookUrl();
     let triggered = false;
     let message = 'Saved. Set VERCEL_DEPLOY_HOOK_URL so publishing updates the live site automatically; until then changes go live on the next deployment.';
+    // Local development: the dev server registers a hook that rebuilds the Angular site in the background.
+    const local = (globalThis as { __suskiiLocalRebuild?: (reason: string) => string }).__suskiiLocalRebuild;
+    if (!url && local) {
+        triggered = true;
+        message = local(reason);
+    }
     if (url) {
         try {
             const res = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(8000) });

@@ -1,0 +1,31 @@
+
+            <div class="container about__layout">
+                <div class="about__intro reveal">
+                    <p class="eyebrow">{{ c.t('home.about.eyebrow') }}</p>
+                    <h2 class="section-title" id="about-title">{{ c.t('home.about.title') }}</h2>
+                    <p class="section-lead">{{ c.t('home.about.lead') }}</p>
+                    <dl class="about__facts">
+                        <div><dt>Platforms</dt><dd>{{ c.t('home.about.platformsCount') }}</dd></div>
+                        <div><dt>Live today</dt><dd>{{ c.t('home.about.liveToday') }}</dd></div>
+                        <div class="about__offices"><dt>Office</dt>@for (it of c.list('home.about.offices'); track $index) {<dd [attr.class]="it.muted ? 'about__soon' : null">{{ it.value }}</dd>}</div>
+                    </dl>
+                </div>
+                <div class="about__pillars">
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg></span>
+                        <h3>Our vision</h3>
+                        <p>{{ c.t('home.about.vision') }}</p>
+                    </article>
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+                        <h3>Our mission</h3>
+                        <p>{{ c.t('home.about.mission') }}</p>
+                    </article>
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+                        <h3>Our commitment</h3>
+                        <p>{{ c.t('home.about.commitment') }}</p>
+                    </article>
+                </div>
+            </div>
+        

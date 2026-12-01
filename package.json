@@ -1,25 +1,31 @@
 {
   "name": "suskii-website",
-  "version": "3.0.3",
+  "version": "4.0.0",
   "private": true,
   "description": "SUSKII corporate website (static) with an integrated CMS and central operations admin (/admin), deployed on Vercel.",
   "type": "module",
   "scripts": {
     "dev": "tsx scripts/dev-server.ts",
-    "dev:static": "python -m http.server 5173",
     "build": "tsx scripts/build-site.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "admin:create": "tsx scripts/create-admin.ts",
     "admin:hash-password": "tsx scripts/hash-password.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "node scripts/check-site.mjs && vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p projects/site/tsconfig.app.json && tsc --noEmit -p projects/admin/tsconfig.app.json",
+    "test": "npm run build && node scripts/check-site.mjs && npm run test:parity && vitest run",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:links": "node scripts/check-site.mjs --online",
-    "lint": "html-validate \"*.html\" admin/index.html",
-    "audit:deps": "npm audit --omit=dev"
+    "lint": "html-validate \"dist/*.html\" dist/admin/index.html",
+    "audit:deps": "npm audit --omit=dev",
+    "dev:site": "ng serve site",
+    "dev:admin": "ng serve admin",
+    "build:site": "tsx scripts/build-site.ts --site",
+    "test:parity": "tsx scripts/check-parity.ts legacy dist && tsx scripts/check-parity.ts --cms-samples"
   },
   "devDependencies": {
+    "@angular/build": "~21.2.31",
+    "@angular/cli": "~21.2.31",
+    "@angular/compiler-cli": "~21.2.26",
     "@electric-sql/pglite": "^0.5.15",
     "@playwright/test": "^1.65.0",
     "@types/node": "^22.20.5",
@@ -32,12 +38,22 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
+    "@angular/common": "~21.2.26",
+    "@angular/compiler": "~21.2.26",
+    "@angular/core": "~21.2.26",
+    "@angular/forms": "~21.2.26",
+    "@angular/platform-browser": "~21.2.26",
+    "@angular/platform-server": "~21.2.26",
+    "@angular/router": "~21.2.26",
+    "@angular/ssr": "~21.2.31",
     "@vercel/blob": "^2.8.2",
     "cheerio": "^1.2.0",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
+    "rxjs": "^7.8.2",
     "sanitize-html": "^2.18.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "tslib": "^2.9.1"
   },
   "engines": {
     "node": "24.x"
@@ -48,6 +64,10 @@
     },
     "sanitize-html": {
       "htmlparser2": "^10.1.0"
+    },
+    "@angular/cli": {
+      "glob": "^14.0.7",
+      "minimatch": "^11.0.10"
     }
   }
 }

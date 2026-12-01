@@ -9,3 +9,9 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Angular build output and generated site data
+dist-angular/
+out-tsc/
+projects/site/src/generated/
+.angular/

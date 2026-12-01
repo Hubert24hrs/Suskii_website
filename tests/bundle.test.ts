@@ -20,7 +20,9 @@ const SECRET_PATTERNS = [
 ];
 
 describe('browser bundles', () => {
-    const browserFiles = [...files('admin'), ...files('js'), ...files('css'), ...['index.html', '404.html', 'privacy.html', 'terms.html', 'referral.html'].filter(existsSync)];
+    // Everything a browser can download: the built site and admin (dist/), plus their sources.
+    const browserFiles = [...files('dist'), ...files('projects/site/src'), ...files('projects/admin/src'), ...files('admin'), ...files('css'), ...files('legacy')]
+        .filter((f) => !f.endsWith('3rdpartylicenses.txt'));
 
     it('contain no secrets, environment access or connection strings', () => {
         expect(browserFiles.length).toBeGreaterThan(5);
@@ -30,10 +32,11 @@ describe('browser bundles', () => {
         }
     });
 
-    it('the build only publishes public files (never server code, migrations or scripts)', () => {
-        const src = readFileSync('scripts/build-site.ts', 'utf8');
-        const dirs = src.match(/PUBLIC_DIRS\s*=\s*\[([^\]]*)\]/)![1];
-        for (const forbidden of ['server', 'db', 'scripts', 'tests', 'api', 'node_modules', '.data']) expect(dirs).not.toMatch(new RegExp(`['"]${forbidden.replace('.', '\\.')}['"]`));
+    it.skipIf(!existsSync('dist/index.html'))('the build only publishes public files (never server code, migrations or scripts)', () => {
+        for (const forbidden of ['server', 'db', 'scripts', 'tests', 'api', 'node_modules', '.data', 'projects', 'legacy', 'package.json', '.env']) {
+            expect(existsSync(join('dist', forbidden)), forbidden).toBe(false);
+        }
+        expect(files('dist', ['.ts', '.sql', '.mjs', '.env'])).toEqual([]);
     });
 
     it('the admin is never indexed and cannot be framed', () => {

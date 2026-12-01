@@ -1,0 +1,69 @@
+
+            <div class="hero__backdrop" aria-hidden="true">
+                <span class="hero__glow hero__glow--a"></span>
+                <span class="hero__glow hero__glow--b"></span>
+                <span class="hero__glow hero__glow--c"></span>
+                <span class="hero__grid"></span>
+            </div>
+
+            <div class="container hero__layout">
+                <div class="hero__copy">
+                    <p class="eyebrow-pill">
+                        <span class="eyebrow-pill__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>{{ c.t('home.hero.eyebrow') }}</span>
+                    </p>
+                    <h1 class="hero__title" id="hero-title">
+                        <span>{{ c.t('home.hero.titleLead') }}</span>
+                        <span class="tint tint--market">{{ c.t('home.hero.titleCommerce') }}</span>
+                        <span class="tint tint--errands">{{ c.t('home.hero.titleServices') }}</span> <span>{{ c.t('home.hero.titleJoin') }}</span>
+                        <span class="tint tint--travel">{{ c.t('home.hero.titleTravel') }}</span>
+                    </h1>
+                    <p class="hero__lead">{{ c.t('home.hero.lead') }}</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary btn--lg" href="#platforms">
+                            <span>{{ c.t('home.hero.primaryCta') }}</span>
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="#about">{{ c.t('home.hero.secondaryCta') }}</a>
+                    </div>
+                    <ul class="hero__status">
+                        <li><span class="dot dot--live" aria-hidden="true"></span>Marketplace <em>Live</em></li>
+                        <li><span class="dot dot--live" aria-hidden="true"></span>Errands <em>Live</em></li>
+                        <li><span class="dot dot--dev" aria-hidden="true"></span>Travel &amp; Tours <em>In development</em></li>
+                    </ul>
+                </div>
+
+                <div class="hero__visual" role="img" aria-label="Diagram of the SUSKII ecosystem: SUSKII at the centre, connected to Marketplace, Errands, and Travel and Tours">
+                    <div class="orbit" aria-hidden="true">
+                        <span class="orbit__ring orbit__ring--1"><i class="orbit__comet"></i></span>
+                        <span class="orbit__ring orbit__ring--2"><i class="orbit__comet"></i></span>
+                        <span class="orbit__ring orbit__ring--3"></span>
+                        <svg class="orbit__links" viewBox="0 0 400 400">
+                            <path class="orbit__link orbit__link--market" d="M200 200 L 200 50"/>
+                            <path class="orbit__link orbit__link--errands" d="M200 200 L 330 275"/>
+                            <path class="orbit__link orbit__link--travel" d="M200 200 L 70 275"/>
+                        </svg>
+                        <div class="orbit__core">
+                            <img src="assets/brand/suskii-logo.webp" alt width="226" height="256">
+                            <span>SUSKII</span>
+                        </div>
+
+                        <div class="orbit__node orbit__node--market">
+                            <span class="app-tile app-tile--market"><svg class="icon"><use href="#i-bag"/></svg></span>
+                            <span class="orbit__label"><strong>Marketplace</strong><small>Buy &amp; sell</small></span>
+                        </div>
+                        <div class="orbit__node orbit__node--errands">
+                            <span class="app-tile app-tile--errands"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                            <span class="orbit__label"><strong>Errands</strong><small>Get it done</small></span>
+                        </div>
+                        <div class="orbit__node orbit__node--travel">
+                            <span class="app-tile app-tile--travel"><svg class="icon"><use href="#i-plane"/></svg></span>
+                            <span class="orbit__label"><strong>Travel &amp; Tours</strong><small>Go places</small></span>
+                        </div>
+
+                        <div class="orbit__chip orbit__chip--a"><svg class="icon icon--sm"><use href="#i-shield"/></svg>Trusted standards</div>
+                        <div class="orbit__chip orbit__chip--b"><svg class="icon icon--sm"><use href="#i-users"/></svg>People &amp; businesses</div>
+                    </div>
+                </div>
+            </div>
+        

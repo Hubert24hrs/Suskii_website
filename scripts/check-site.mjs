@@ -2,8 +2,9 @@
 /**
  * SUSKII site check — zero-dependency static validation.
  *
- *   npm test               structural checks (offline)
+ *   npm test               structural checks of the built site in dist/ (offline)
  *   npm run test:links     also requests every external URL
+ *   node scripts/check-site.mjs --dir legacy   check another folder of pages
  *
  * Fails when:
  *  - a local href/src points to a missing file
@@ -19,6 +20,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ONLINE = process.argv.includes('--online');
+const dirArg = process.argv.indexOf('--dir');
+/** The pages to check: the built website (dist/) by default. Shared files (css, assets) are resolved there too. */
+const SITE = join(ROOT, dirArg > -1 ? process.argv[dirArg + 1] : 'dist');
+if (!existsSync(join(SITE, 'index.html'))) {
+    console.error(`No pages in ${SITE}. Run \`npm run build\` first.`);
+    process.exit(1);
+}
 
 /**
  * Every external URL the site may link to. Only add a URL here after
@@ -55,12 +63,12 @@ const decode = (s) => s.replace(/&amp;/g, '&');
 const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
-const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const pages = readdirSync(SITE).filter((f) => f.endsWith('.html') && f !== 'index.csr.html');
 const idsByPage = new Map();
 const docs = new Map();
 
 for (const page of pages) {
-    const html = readFileSync(join(ROOT, page), 'utf8');
+    const html = readFileSync(join(SITE, page), 'utf8');
     docs.set(page, html);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     const seen = new Set();
@@ -96,7 +104,7 @@ for (const [page, html] of docs) {
         }
         if (url.startsWith(SITE_ORIGIN)) {
             const path = url.slice(SITE_ORIGIN.length).split(/[?#]/)[0];
-            if (path && !existsSync(join(ROOT, path))) fail(page, `own-site URL has no local file: ${url}`);
+            if (path && !existsSync(join(SITE, path))) fail(page, `own-site URL has no local file: ${url}`);
             continue;
         }
         if (/^https?:\/\//.test(url)) {
@@ -105,7 +113,9 @@ for (const [page, html] of docs) {
             continue;
         }
         const [path, hash] = url.split('#');
-        const local = join(ROOT, path.split('?')[0].replace(/^\//, ''));
+        const rel = path.split('?')[0].replace(/^\//, '');
+        // The legacy reference pages share css/ and assets/ with the repository root; the built site must be self-contained.
+        const local = dirArg > -1 && !existsSync(join(SITE, rel)) ? join(ROOT, rel) : join(SITE, rel);
         if (!existsSync(local)) { fail(page, `missing file ${url}`); continue; }
         if (hash && path.endsWith('.html')) {
             const target = path.replace(/^\//, '');
@@ -123,7 +133,7 @@ for (const [page, html] of docs) {
 }
 
 // CSS url() references
-const css = readFileSync(join(ROOT, 'css/styles.css'), 'utf8');
+const css = readFileSync(join(existsSync(join(SITE, 'css/styles.css')) ? SITE : ROOT, 'css/styles.css'), 'utf8');
 for (const [, ref] of css.matchAll(/url\(["']?(?!data:)([^"')]+)["']?\)/g)) {
     if (!existsSync(join(ROOT, 'css', ref))) fail('css/styles.css', `missing url(${ref})`);
 }
