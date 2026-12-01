@@ -5,7 +5,7 @@ The corporate website for **SUSKII**, the parent brand of three independent digi
 | Platform | Category | Status | Website | Android | iOS |
 |---|---|---|---|---|---|
 | **SUSKII Marketplace** | Online P2P marketplace | Live | [suskii.com](https://suskii.com/) | [Google Play](https://play.google.com/store/apps/details?id=com.plugz.suskii.app&hl=en_AU) | Coming soon |
-| **SUSKII Errands** | Services marketplace | Coming soon | Not public yet | Coming soon | Coming soon |
+| **SUSKII Errands** | Services marketplace | Live (Android) | Not public yet | [Google Play](https://play.google.com/store/apps/details?id=com.suskiierrands.app) | Coming soon |
 | **SUSKII Travel & Tours** | Travel and tourism | In development | Not public yet | In development | In development |
 
 Only verified URLs are linked. Anything not publicly available is shown as **Coming soon** or **In development**, never as a live link.
@@ -63,7 +63,7 @@ The store badges are styled to match the official artwork. If brand guidelines r
 
 ## Updating platform links
 
-When SUSKII Errands or Travel & Tours launches, or the Marketplace iOS app goes live:
+When SUSKII Travel & Tours launches, or an iOS app (Marketplace, Errands) goes live:
 
 1. Swap the relevant `<span class="store-badge … store-badge--soon">` for an `<a class="store-badge" href="…" target="_blank" rel="noopener">`, and change the `status--soon` / `status--dev` pill to `status--live`. Places to update in `index.html`: the platform showcase, the footer "Get the apps" column and the FAQ.
 2. Add each new URL to `VERIFIED_URLS` in `scripts/check-site.mjs`. The check fails on any external link that isn't on that list, which keeps invented links out of the site.

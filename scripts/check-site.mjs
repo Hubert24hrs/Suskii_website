@@ -29,6 +29,7 @@ const VERIFIED_URLS = [
     'https://suskii.com/',
     'https://suskii.com/referral',
     'https://play.google.com/store/apps/details?id=com.plugz.suskii.app&hl=en_AU',
+    'https://play.google.com/store/apps/details?id=com.suskiierrands.app',
     // Office location, as linked from suskii.com/contact
     'https://www.google.com/maps/search/?api=1&query=Kigali%20Kisimenti%2C%20Opposite%20Jollof%20Kigali',
     // Social profiles

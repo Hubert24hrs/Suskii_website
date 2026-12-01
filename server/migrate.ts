@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from './db.js';
 import { syncRbac } from './auth/rbac.js';
 import { seedCmsDefaults } from './cms/service.js';
+import { applyContentUpgrades } from './cms/upgrades.js';
 
 export const MIGRATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'db', 'migrations');
 
@@ -30,6 +31,7 @@ export async function migrate(db: Db, log: (m: string) => void = () => {}): Prom
     await db.tx(async (t) => {
         await syncRbac(t);
         await seedCmsDefaults(t);
+        for (const id of await applyContentUpgrades(t)) log(`content upgrade ${id}`);
     });
     return ran;
 }
