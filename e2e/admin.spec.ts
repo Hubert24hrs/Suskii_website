@@ -68,6 +68,7 @@ test('demo mode is labelled everywhere it appears', async ({ page }) => {
 });
 
 test('publishing in the CMS updates the public page; drafts stay private', async ({ page }) => {
+    test.setTimeout(240_000);
     await signIn(page);
     await page.goto('/admin/cms');
     await page.locator('.adm-entry-list button', { hasText: 'Hero' }).click();
@@ -83,6 +84,12 @@ test('publishing in the CMS updates the public page; drafts stay private', async
     await page.getByRole('dialog').getByRole('button', { name: 'Publish' }).click();
     await expect(page.locator('.adm-step.is-current')).toHaveText('Published');
 
+    // Publishing rebuilds the pre-rendered website in the background (the production deploy hook does the same).
+    await expect.poll(async () => {
+        // The page is briefly missing while the new build is copied in; keep polling.
+        const res = await page.request.get('/').catch(() => null);
+        return (await res?.text().catch(() => '')) ?? '';
+    }, { timeout: 180_000, intervals: [2_000] }).toContain('Published from the e2e test');
     await page.goto('/');
     await expect(page.locator('.hero')).toContainText('Published from the e2e test');
     // URLs and SEO are unchanged.
@@ -101,6 +108,49 @@ test('the public contact form delivers an inquiry to the admin', async ({ page }
     await signIn(page);
     await page.goto('/admin/inquiries');
     await expect(page.getByRole('cell', { name: 'E2E Visitor' })).toBeVisible();
+});
+
+// Every admin page (the Super Admin sees them all), with Marketplace in demo mode from the test above.
+const ADMIN_PAGES = ['overview', 'platforms', 'transactions', 'orders', 'errands', 'bookings', 'customers', 'providers', 'payments',
+    'commissions', 'refunds', 'finance', 'analytics', 'notifications', 'cms', 'media', 'inquiries', 'careers', 'users', 'roles',
+    'audit-logs', 'integrations', 'settings', 'account'];
+
+test('every admin page loads without errors', async ({ page }) => {
+    test.setTimeout(180_000);
+    const problems: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
+    page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+    page.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400) problems.push(`${r.status()} ${r.request().method()} ${r.url()}`); });
+    await signIn(page);
+    for (const path of ADMIN_PAGES) {
+        await page.goto(`/admin/${path}`);
+        await page.waitForLoadState('networkidle');
+        await expect(page.locator('main h1').first(), path).toBeVisible();
+        await expect(page.locator('.adm-skel'), path).toHaveCount(0);
+        await expect(page.locator('.adm-banner--error'), path).toHaveCount(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${path} scrolls sideways`).toBeLessThanOrEqual(1);
+    }
+    expect(problems).toEqual([]);
+});
+
+test('record detail opens in a dialog and closes with Escape', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/admin/orders');
+    await page.locator('table tbody tr').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('DEMO-');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+});
+
+test('applying an unchanged filter refreshes the page, as before', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/admin/orders');
+    await page.waitForLoadState('networkidle');
+    const reload = page.waitForRequest((r) => r.url().includes('/api/') && r.url().includes('orders'));
+    await page.locator('.adm-seg button[aria-pressed="true"]').first().click();
+    await reload;
 });
 
 test('signing out ends the session', async ({ page }) => {

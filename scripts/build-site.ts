@@ -10,8 +10,7 @@
  *   npm run build              site + admin
  *   npm run build -- --site    site only (faster, used by the local CMS rebuild)
  */
-import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Db } from '../server/db.js';
@@ -41,10 +40,21 @@ async function maybeRecoverAdmin(db: Db): Promise<void> {
     }
 }
 
-function ng(project: 'site' | 'admin'): void {
+/** Runs `ng build` without blocking the event loop, so the dev server keeps serving during a rebuild. */
+function ng(project: 'site' | 'admin'): Promise<void> {
     const bin = join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'ng.cmd' : 'ng');
-    const res = spawnSync(bin, ['build', project], { stdio: 'inherit', shell: process.platform === 'win32', env: { ...process.env, NG_CLI_ANALYTICS: 'false' } });
-    if (res.status !== 0) throw new Error(`ng build ${project} failed`);
+    return new Promise((resolve, reject) => {
+        const child = spawn(bin, ['build', project], { stdio: 'inherit', shell: process.platform === 'win32', env: { ...process.env, NG_CLI_ANALYTICS: 'false' } });
+        child.on('error', reject);
+        child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`ng build ${project} failed`))));
+    });
+}
+
+/** The browser-rendered shell (used for CMS previews) gets a title until the page sets its own. */
+async function titleCsrShell(dir: string): Promise<void> {
+    const file = join(dir, 'index.csr.html');
+    const html = await readFile(file, 'utf8').catch(() => null);
+    if (html && !html.includes('<title>')) await writeFile(file, html.replace('</head>', '<title>SUSKII</title></head>'));
 }
 
 /** Angular writes route "privacy.html" to privacy.html/index.html; restore the legacy file names. */
@@ -69,9 +79,10 @@ export async function buildSite(opts: { data?: SiteData } = {}): Promise<{ news:
     } else {
         data = await exportSiteData((m) => console.log(`[build] ${m}`), { beforeExport: maybeRecoverAdmin });
     }
-    ng('site');
+    await ng('site');
     const siteOut = join(NG_OUT, 'site');
     await flattenHtmlRoutes(siteOut);
+    await titleCsrShell(siteOut);
     await rm(join(siteOut, 'prerendered-routes.json'), { force: true });
     // News and Careers pages exist only once there is something to show (same rule as before).
     if (!data.news.length && !data.jobs.length) {
@@ -95,14 +106,9 @@ export async function publishSite(): Promise<void> {
 }
 
 export async function buildAdmin(): Promise<void> {
-    if (existsSync(join(ROOT, 'projects', 'admin', 'src', 'main.ts'))) {
-        ng('admin');
-        await rm(join(OUT, 'admin'), { recursive: true, force: true });
-        await cp(join(NG_OUT, 'admin'), join(OUT, 'admin'), { recursive: true });
-    } else {
-        await rm(join(OUT, 'admin'), { recursive: true, force: true });
-        await cp(join(ROOT, 'admin'), join(OUT, 'admin'), { recursive: true });
-    }
+    await ng('admin');
+    await rm(join(OUT, 'admin'), { recursive: true, force: true });
+    await cp(join(NG_OUT, 'admin'), join(OUT, 'admin'), { recursive: true });
 }
 
 async function main(): Promise<void> {

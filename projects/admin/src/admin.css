@@ -319,4 +319,6 @@
    Convention: page components use host class "adm-page", other components "adm-host". */
 adm-root, adm-shell, adm-banner, adm-empty, adm-error-state, adm-skeleton, adm-pill, adm-state-badge, adm-platform-chip,
 adm-page-head, adm-pager, adm-modal, adm-chart, adm-filter-bar, adm-scope-banners, adm-demo-chip, adm-money-lines, adm-kpi,
-adm-source-list, adm-media-picker-host, router-outlet, .adm-page, .adm-host { display: contents; }
+adm-source-list, adm-media-picker-host, router-outlet, .adm-page, .adm-host, [modal-actions] { display: contents; }
+/* The legacy markup left out an empty modal footer and an empty page-header actions bar. */
+.adm-modal__foot:empty, .adm-modal__foot:has(> [modal-actions]:empty), .adm-head > .adm-actions:empty { display: none; }

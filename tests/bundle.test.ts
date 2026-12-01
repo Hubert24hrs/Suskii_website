@@ -21,7 +21,7 @@ const SECRET_PATTERNS = [
 
 describe('browser bundles', () => {
     // Everything a browser can download: the built site and admin (dist/), plus their sources.
-    const browserFiles = [...files('dist'), ...files('projects/site/src'), ...files('projects/admin/src'), ...files('admin'), ...files('css'), ...files('legacy')]
+    const browserFiles = [...files('dist'), ...files('projects/site/src'), ...files('projects/admin/src'), ...files('css'), ...files('legacy')]
         .filter((f) => !f.endsWith('3rdpartylicenses.txt'));
 
     it('contain no secrets, environment access or connection strings', () => {

@@ -106,7 +106,7 @@ export class AdmPlatformChip {
     protected readonly name = computed(() => PLATFORM_LABEL[this.platform()] ?? this.platform());
 }
 
-/** Page header: title, optional subtitle and projected actions. */
+/** Page header: title, optional subtitle and projected actions (an empty actions bar is hidden by admin.css). */
 @Component({
     selector: 'adm-page-head',
     template: `<div class="adm-head"><div><h1>{{ title() }}</h1>@if (subtitle()) {<p>{{ subtitle() }}</p>}</div><div class="adm-actions"><ng-content /></div></div>`,
@@ -142,12 +142,14 @@ export class AdmPager {
 /**
  * Modal dialog: <adm-modal title="…" [wide]="true" (closed)="…">body<div modal-actions>buttons</div></adm-modal>.
  * Closes on Escape, the × button or a click on the backdrop; restores focus to the opener.
+ * The [modal-actions] wrapper takes no part in layout, and a footer without actions is hidden (admin.css),
+ * as in the legacy modal().
  */
 @Component({
     selector: 'adm-modal',
     imports: [AdmIcon],
     template: `<div class="adm-modal-backdrop" (click)="onBackdrop($event)">
-        <div class="adm-modal" [class.adm-modal--wide]="wide()" role="dialog" aria-modal="true" [attr.aria-label]="title()" tabindex="-1">
+        <div class="adm-modal" [class.adm-modal--wide]="wide()" role="dialog" aria-modal="true" [attr.aria-label]="title()">
             <div class="adm-modal__head"><h2>{{ title() }}</h2><button class="adm-iconbtn" type="button" aria-label="Close" (click)="closed.emit()"><svg admIcon="close"></svg></button></div>
             <ng-content />
             <div class="adm-modal__foot"><ng-content select="[modal-actions]" /></div>
@@ -162,7 +164,8 @@ export class AdmModal {
     private readonly previous = typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null;
 
     constructor() {
-        queueMicrotask(() => (this.host.querySelector<HTMLElement>('input, textarea, select, button.btn') ?? this.host.querySelector<HTMLElement>('.adm-modal'))?.focus());
+        // Focus the first field or button; a dialog with neither leaves focus where it was (as before).
+        queueMicrotask(() => this.host.querySelector<HTMLElement>('input, textarea, select, button.btn')?.focus());
     }
 
     @HostListener('document:keydown.escape')

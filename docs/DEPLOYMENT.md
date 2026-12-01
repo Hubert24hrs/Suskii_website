@@ -1,6 +1,6 @@
 # Deploying the admin and CMS
 
-The public website keeps working exactly as before with **no** configuration. The build publishes the committed pages, and `/admin` shows "not set up yet". Turn the admin on with the steps below.
+The public website keeps working exactly as before with **no** configuration. The build pre-renders the built-in content, and `/admin` shows "not set up yet". Turn the admin on with the steps below.
 
 ## Current production status
 
@@ -102,7 +102,7 @@ Recovery is ignored on Preview deployments.
 
 The repository is linked to Vercel; pushing to `main` deploys to production.
 
-- **Build:** `npm run build` writes `dist/`, which Vercel serves.
+- **Build:** `npm run build` exports the CMS content, pre-renders the Angular site and builds the Angular admin into `dist/`, which Vercel serves.
 - **API:** the API is one Node function, `api/index.ts` (all `/api/*` paths are rewritten to it), with a maximum duration of 60 s. Don't rename it to a `[...path].ts` catch-all: on Vercel that matches only one path segment.
 - **Runtime:** Node `24.x` (pinned in `package.json`). Production dependencies must load without `require()` of ES modules; a test checks this.
 - **Cron:** `vercel.json` schedules `/api/cron` daily, which the Hobby plan allows. On Pro, change it to `*/15 * * * *` for 15-minute synchronisation and scheduled publishing.

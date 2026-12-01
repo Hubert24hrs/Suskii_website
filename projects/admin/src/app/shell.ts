@@ -1,11 +1,12 @@
-import { Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, HostListener, inject, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, NavigationError, NavigationSkipped, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Api } from './core/api.service';
 import { ago, initials } from './core/format';
-import { Session } from './core/session.service';
-import { allowed, NAV, NAV_ITEMS } from './nav';
+import { AdminContext } from './core/context.service';
+import { type Me, Session } from './core/session.service';
+import { allowed, NAV } from './nav';
 import { AdmBanner, AdmIcon } from './ui/ui';
 
 interface SearchResult { type: string; title: string; subtitle: string; link: string }
@@ -72,8 +73,8 @@ interface Notification { id: string; title: string; body: string; link: string |
                 </div>
             </header>
             <main class="adm-content" id="adm-main" tabindex="-1">
-                @if (denied()) {
-                    <div class="adm-card"><adm-banner kind="warn">You do not have permission to view this page. Ask a Super Admin if you need access.</adm-banner></div>
+                @if (ctx.loadError(); as err) {
+                    <div class="adm-card"><adm-banner kind="error">{{ err.message }}</adm-banner></div>
                 } @else {
                     <router-outlet />
                 }
@@ -86,7 +87,12 @@ export class Shell {
     private readonly api = inject(Api);
     private readonly session = inject(Session);
     private readonly router = inject(Router);
-    protected readonly me = this.session.me;
+    protected readonly ctx = inject(AdminContext);
+    /**
+     * The signed-in user, kept after sign-out or an expired session until the sign-in screen replaces
+     * the layout (legacy left the layout untouched until then).
+     */
+    protected readonly me = linkedSignal<Me | null, Me | null>({ source: this.session.me, computation: (m, prev) => m ?? prev?.value ?? null });
     protected readonly ago = ago;
     protected readonly collapsed = signal(readStorage('adm.collapsed') === '1');
     protected readonly navOpen = signal(false);
@@ -98,12 +104,12 @@ export class Shell {
     protected readonly results = signal<SearchResult[] | null>(null);
     private searchTimer?: ReturnType<typeof setTimeout>;
 
-    private readonly path = toSignal(this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
+    /** The page shown, or the one that failed to load (legacy highlighted it before loading it). */
+    private readonly path = toSignal(this.router.events.pipe(
+        filter((e) => e instanceof NavigationEnd || e instanceof NavigationSkipped || e instanceof NavigationError),
+        map((e) => (e instanceof NavigationError && this.ctx.loadError()?.id === e.id ? this.ctx.loadError()!.url : this.router.url)),
+    ), { initialValue: this.router.url });
     protected readonly current = computed(() => this.path().split('?')[0].split('#')[0].replace(/^\//, '').split('/')[0]);
-    protected readonly denied = computed(() => {
-        const item = NAV_ITEMS.find((n) => n.path === this.current());
-        return !!item && !allowed(item, this.me());
-    });
     protected readonly navEntries = computed(() => {
         const me = this.me();
         const out: { group?: string; path?: string; label?: string; icon?: string }[] = [];
@@ -120,15 +126,15 @@ export class Shell {
     protected readonly roleNames = computed(() => this.me()?.roles.map((r) => r.replace(/_/g, ' ')).join(', ') || 'No role');
 
     constructor() {
-        const sub = this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
-            this.navOpen.set(false);
-            this.profileOpen.set(false);
-            this.notifOpen.set(false);
-            window.scrollTo(0, 0);
-        });
+        // Every route change (and the URL already shown, requested again) closes the mobile drawer and
+        // scrolls to the top, as the legacy route() did. Open menus stay open, as before.
+        const reset = () => { this.navOpen.set(false); window.scrollTo(0, 0); };
+        const sub = this.router.events.pipe(filter((e) => e instanceof NavigationEnd || (e instanceof NavigationError && this.ctx.loadError()?.id === e.id))).subscribe(reset);
+        const refreshSub = this.ctx.refreshed.subscribe(reset);
+        this.ctx.shellActive.set(true);
         void this.refreshUnread();
         const timer = setInterval(() => void this.refreshUnread(), 60_000);
-        inject(DestroyRef).onDestroy(() => { clearInterval(timer); sub.unsubscribe(); });
+        inject(DestroyRef).onDestroy(() => { clearInterval(timer); sub.unsubscribe(); refreshSub.unsubscribe(); this.ctx.shellActive.set(false); });
     }
 
     /** Clicks outside the search box or the pop-up menus close them. */
@@ -181,6 +187,15 @@ export class Shell {
         void this.router.navigateByUrl('/login?signedOut=1', { replaceUrl: true });
     }
 }
+
+/** Shown in place of a page the role cannot use (the page itself is never loaded). */
+@Component({
+    selector: 'adm-denied-page',
+    host: { class: 'adm-page' },
+    imports: [AdmBanner],
+    template: `<div class="adm-card"><adm-banner kind="warn">You do not have permission to view this page. Ask a Super Admin if you need access.</adm-banner></div>`,
+})
+export class DeniedPage {}
 
 function readStorage(k: string): string | null { try { return localStorage.getItem(k); } catch { return null; } }
 function writeStorage(k: string, v: string): void { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } }

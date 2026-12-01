@@ -1,20 +1,41 @@
 import { inject } from '@angular/core';
-import { type CanActivateChildFn, type CanActivateFn, Router, type Routes } from '@angular/router';
+import { type CanActivateChildFn, type CanActivateFn, type CanMatchFn, Router, type Routes } from '@angular/router';
 import { Session } from './core/session.service';
-import { NAV_ITEMS, type NavItem } from './nav';
-import { Shell } from './shell';
+import { allowed, NAV_ITEMS, type NavItem } from './nav';
+import { DeniedPage, Shell } from './shell';
 import { NotFoundPage } from './views/not-found.page';
 
-/** Loads the session once; anonymous visitors go to sign-in (keeping where they were headed). */
-const sessionGuard: CanActivateFn = async (_route, state) => {
+/**
+ * Loads the session (when nobody is signed in yet) before the signed-in routes are matched, so the
+ * permission check below can pick the page or the "no permission" card.
+ */
+const sessionMatch: CanMatchFn = async () => {
+    const session = inject(Session);
+    if (!session.me()) await session.load();
+    return true;
+};
+
+/** Anonymous visitors go to sign-in, keeping where they were headed (nothing for /admin itself). */
+const sessionGuard: CanActivateFn = (_route, state) => {
     const session = inject(Session);
     const router = inject(Router);
     if (session.me()) return true;
-    const status = await session.load();
-    if (status === 'ok') return true;
+    const status = session.status();
     if (status === 'unavailable') return false; // the root shows "The admin is not set up yet"
-    const target = state.url === '/' ? '' : `?next=${encodeURIComponent(`/admin${state.url}`)}`;
+    // The URL as requested, before "/admin" was redirected to "/admin/overview" (legacy used location.pathname).
+    const nav = router.currentNavigation();
+    const raw = nav ? router.serializeUrl(nav.initialUrl) : state.url;
+    const target = raw.split('?')[0].split('#')[0] === '/' ? '' : `?next=${encodeURIComponent(`/admin${state.url}`)}`;
     return router.parseUrl(`/login${target}`);
+};
+
+/**
+ * A page the role cannot use is never loaded (legacy checked before importing the view): the route
+ * falls through to the "no permission" card, keeping the URL and the previous title.
+ */
+const navAllowed: CanMatchFn = (route) => {
+    const me = inject(Session).me();
+    return !me || allowed(route.data!['item'] as NavItem, me);
 };
 
 /** Roles that require two-factor authentication must enrol before using anything but their account page. */
@@ -45,24 +66,30 @@ const records = () => import('./views/records.page').then((m) => m.RecordsPage);
 const auth = () => import('./views/auth.page').then((m) => m.AuthPage);
 const title = (label: string) => `${label} · SUSKII Admin`;
 
+// The sign-in screens leave the browser title as it was (legacy never set it for them).
 export const routes: Routes = [
-    { path: 'login', loadComponent: auth, data: { mode: 'login' }, title: title('Sign in') },
-    { path: 'forgot', loadComponent: auth, data: { mode: 'forgot' }, title: title('Reset your password') },
-    { path: 'reset', loadComponent: auth, data: { mode: 'reset' }, title: title('Choose a new password') },
-    { path: 'setup', loadComponent: auth, data: { mode: 'setup' }, title: title('Setup') },
+    { path: 'login', loadComponent: auth, data: { mode: 'login' } },
+    { path: 'forgot', loadComponent: auth, data: { mode: 'forgot' } },
+    { path: 'reset', loadComponent: auth, data: { mode: 'reset' } },
+    { path: 'setup', loadComponent: auth, data: { mode: 'setup' } },
     {
         path: '',
         component: Shell,
+        canMatch: [sessionMatch],
         canActivate: [sessionGuard],
         canActivateChild: [mfaGuard],
         children: [
             { path: '', redirectTo: 'overview', pathMatch: 'full' },
-            ...NAV_ITEMS.map((item: NavItem) => ({
-                path: item.path,
-                loadComponent: item.resource ? records : VIEWS[item.path],
-                data: { item },
-                title: title(item.label),
-            })),
+            ...NAV_ITEMS.flatMap((item: NavItem) => [
+                {
+                    path: item.path,
+                    canMatch: [navAllowed],
+                    loadComponent: item.resource ? records : VIEWS[item.path],
+                    data: { item },
+                    title: title(item.label),
+                },
+                { path: item.path, component: DeniedPage },
+            ]),
             { path: 'account', loadComponent: () => import('./views/account.page').then((m) => m.AccountPage), data: { item: { path: 'account', label: 'My account' } }, title: title('My account') },
             { path: '**', component: NotFoundPage },
         ],
