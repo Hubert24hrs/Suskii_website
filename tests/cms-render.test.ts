@@ -1,55 +1,38 @@
-import { readFileSync } from 'node:fs';
-import { load } from 'cheerio';
 import { describe, expect, it } from 'vitest';
-import { defaultContent, mergeContent, renderHome } from '../server/cms/render.js';
+import { defaultContent } from '../server/cms/render.js';
+import { buildSiteData, defaultSiteData } from '../server/cms/site-data.js';
 import { sanitizeInline, sanitizeRich, validateContent } from '../server/cms/content.js';
 import { COLLECTION_FIELDS, SECTIONS } from '../server/cms/schema.js';
 
-const template = readFileSync('index.html', 'utf8');
-const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
-
-function snapshot(html: string) {
-    const $ = load(html);
-    $('script:not([type="application/ld+json"])').remove();
-    return {
-        title: $('title').text(),
-        description: $('meta[name="description"]').attr('content'),
-        og: $('meta[property^="og:"]').map((_, e) => `${$(e).attr('property')}=${$(e).attr('content')}`).get(),
-        canonical: $('link[rel="canonical"]').attr('href'),
-        text: norm($('body').text()),
-        hrefs: $('a[href]').map((_, e) => $(e).attr('href')).get(),
-        imgs: $('img').map((_, e) => `${$(e).attr('src')}|${$(e).attr('alt')}`).get(),
-        jsonld: JSON.parse($('script[type="application/ld+json"]').first().text()),
-        ids: $('[id]').map((_, e) => e.attribs.id).get(),
-        sections: $('main > section').length,
-    };
-}
-
-describe('CMS rendering of the existing homepage', () => {
-    it('reproduces the current page exactly when no content has been edited', () => {
-        const original = snapshot(template);
-        const rendered = snapshot(renderHome(template, defaultContent()));
-        expect(rendered).toEqual(original);
+describe('site data rendered by the Angular website', () => {
+    it('without a database it is exactly the built-in content, with no forms and no News/Careers', () => {
+        const d = defaultSiteData();
+        expect(d.content).toEqual(buildSiteData({}, [], [], { contactForm: false }).content);
+        expect(Object.keys(d.content).sort()).toEqual(Object.keys(defaultContent()).sort());
+        expect(d.flags).toEqual({ contactForm: false, newsCount: 0, jobsCount: 0 });
+        expect(d.news).toEqual([]);
     });
 
-    it('keeps URLs and SEO metadata when content changes', () => {
-        const content = mergeContent({ 'home.hero': { eyebrow: 'Changed badge <script>alert(1)</script>' } });
-        const html = renderHome(template, content);
-        const a = snapshot(template);
-        const b = snapshot(html);
-        expect(b.hrefs).toEqual(a.hrefs);
-        expect(b.canonical).toBe(a.canonical);
-        expect(b.ids).toEqual(a.ids);
-        expect(html).toContain('Changed badge &lt;script&gt;');
-        expect(html).not.toContain('<script>alert(1)</script>');
+    it('sanitises inline and rich HTML on the server, so the browser can trust it', () => {
+        const faq = defaultContent()['home.faq'] as { items: { question: string; answer: string }[] };
+        const d = buildSiteData({
+            'home.faq': { ...faq, items: [{ question: 'Q <b>?</b>', answer: 'Hi <img src=x onerror="y()"><script>alert(1)</script><a href="javascript:alert(1)">x</a>' }] },
+            'platform.travel_tour': { notice: 'Not yet <strong>available</strong><iframe src="https://evil"></iframe>' },
+        }, [{ key: 'a', data: { title: 'T', body: '<p onclick="x()">ok</p><script>bad()</script>' }, publishedAt: null }], [], { contactForm: true });
+        const answer = (d.content['home.faq'] as any).items[0].answer as string;
+        expect(answer).not.toMatch(/onerror|<script|<img|javascript:/i);
+        const notice = (d.content['platform.travel_tour'] as any).notice as string;
+        expect(notice.startsWith('Not yet <strong>available</strong>')).toBe(true);
+        expect(notice).not.toContain('<iframe'); // disallowed inline tags are escaped into harmless text
+        expect((d.content['home.faq'] as any).items[0].question).toBe('Q <b>?</b>'); // plain text: escaped by Angular, never parsed
+        expect(d.news[0].data.body).toBe('<p>ok</p>');
+        expect(d.flags).toEqual({ contactForm: true, newsCount: 1, jobsCount: 0 });
     });
 
-    it('preview adds noindex and a visible banner; the contact form slot is filled only on request', () => {
-        const html = renderHome(template, defaultContent(), { preview: { label: 'Hero' }, contactForm: true });
-        expect(html).toContain('noindex');
-        expect(html).toContain('cms-preview-bar');
-        expect(html).toContain('data-contact-form');
-        expect(renderHome(template, defaultContent())).not.toContain('data-contact-form');
+    it('keeps edited content and fills new fields from defaults', () => {
+        const d = buildSiteData({ 'home.hero': { eyebrow: 'Edited' } }, [], [], { contactForm: true });
+        expect((d.content['home.hero'] as any).eyebrow).toBe('Edited');
+        expect((d.content['home.hero'] as any).lead).toBe((defaultContent()['home.hero'] as any).lead);
     });
 
     it('every section default passes its own validation (editors can save the current content)', () => {
@@ -82,28 +65,5 @@ describe('content sanitisation', () => {
     it('drops unknown fields', () => {
         const out = validateContent(COLLECTION_FIELDS.news, { title: 'T', summary: 'S', body: '<p>B</p>', date: '2026-01-02', evil: 'x' });
         expect(out).not.toHaveProperty('evil');
-    });
-});
-
-describe('generated pages are valid HTML', () => {
-    it('homepage, news and careers pages pass html-validate', async () => {
-        const { HtmlValidate } = await import('html-validate');
-        const { renderArticle, renderCareersIndex, renderJob, renderNewsIndex } = await import('../server/cms/pages.js');
-        const hv = new HtmlValidate(JSON.parse(readFileSync('.htmlvalidate.json', 'utf8')));
-        const article = { title: 'Launch', summary: 'Summary', body: '<h2>Heading</h2><p>Text with <a href="https://suskii.com">a link</a>.</p><ul><li>One</li></ul>', date: '2026-02-01', author: 'Team', cover: null };
-        const job = { title: 'Engineer', department: 'Tech', location: 'Kigali', employment: 'Full-time', summary: 'Build', body: '<p>Role</p>', applyOpen: true, closingDate: null };
-        const pages = {
-            home: renderHome(template, defaultContent(), { contactForm: true, newsCount: 1, jobsCount: 1 }),
-            newsIndex: renderNewsIndex([{ key: 'launch', data: article }]),
-            article: renderArticle('launch', article),
-            careers: renderCareersIndex([{ key: 'engineer', data: job }]),
-            job: renderJob('engineer', job, { applyEnabled: true }),
-            emptyNews: renderNewsIndex([]),
-        };
-        for (const [name, html] of Object.entries(pages)) {
-            const report = await hv.validateString(html);
-            const messages = report.results.flatMap((r) => r.messages.map((m) => `${m.ruleId}: ${m.message} (line ${m.line})`));
-            expect(messages, name).toEqual([]);
-        }
     });
 });

@@ -1,0 +1,123 @@
+{
+  "stored": {
+    "home.hero": {
+      "eyebrow": "Edited badge & more",
+      "lead": "Edited lead with <tags> & \"quotes\"."
+    },
+    "site.social": {
+      "facebook": "https://www.facebook.com/x",
+      "instagram": "",
+      "tiktok": "https://www.tiktok.com/@x",
+      "linkedin": ""
+    },
+    "site.contact": {
+      "email": "hello@suskii.com"
+    },
+    "home.about": {
+      "offices": [
+        {
+          "value": "Kigali, Rwanda",
+          "muted": false
+        },
+        {
+          "value": "Accra, Ghana",
+          "muted": true
+        }
+      ]
+    },
+    "platform.marketplace": {
+      "banner": {
+        "url": "https://example.com/banner.webp",
+        "alt": "Marketplace banner",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    "platform.errands": {
+      "banner": {
+        "url": "https://example.com/e.webp",
+        "alt": "No size"
+      }
+    },
+    "platform.travel_tour": {
+      "notice": "Bookings open <strong>soon</strong>, see <a href=\"https://suskii.com\">suskii.com</a>."
+    },
+    "home.faq": {
+      "items": [
+        {
+          "question": "Edited question?",
+          "answer": "Answer with <a href=\"https://suskii.com\">a link</a> & <em>emphasis</em>."
+        },
+        {
+          "question": "Second?",
+          "answer": "Plain."
+        }
+      ]
+    }
+  },
+  "news": [
+    {
+      "key": "launch",
+      "data": {
+        "title": "We launched",
+        "summary": "Big news.",
+        "body": "<h2>Heading</h2><p>Text with <a href=\"https://suskii.com\">a link</a>.</p><ul><li>One</li></ul>",
+        "date": "2026-11-02",
+        "author": "Team",
+        "cover": {
+          "url": "https://example.com/c.png",
+          "alt": "Cover",
+          "width": 1200,
+          "height": 630
+        },
+        "seoTitle": "SEO title",
+        "seoDescription": "SEO description"
+      },
+      "publishedAt": "2026-11-03T10:00:00.000Z"
+    },
+    {
+      "key": "update",
+      "data": {
+        "title": "An update",
+        "summary": "Small news.",
+        "body": "<p>Body</p>",
+        "date": "2026-10-01",
+        "author": "",
+        "cover": null,
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      "publishedAt": "2026-10-02T10:00:00.000Z"
+    }
+  ],
+  "jobs": [
+    {
+      "key": "engineer",
+      "data": {
+        "title": "Engineer",
+        "department": "Tech",
+        "location": "Kigali",
+        "employment": "Full-time",
+        "summary": "Build things.",
+        "body": "<p>Role</p>",
+        "applyOpen": true,
+        "closingDate": null
+      },
+      "publishedAt": "2026-11-01T00:00:00.000Z"
+    },
+    {
+      "key": "designer",
+      "data": {
+        "title": "Designer",
+        "department": "",
+        "location": "Remote",
+        "employment": "Contract",
+        "summary": "Design things.",
+        "body": "<p>Role</p>",
+        "applyOpen": true,
+        "closingDate": "2026-01-01"
+      },
+      "publishedAt": "2026-11-01T00:00:00.000Z"
+    }
+  ]
+}

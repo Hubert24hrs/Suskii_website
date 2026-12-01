@@ -95,7 +95,7 @@ Rules:
 
 ## Corporate CMS
 
-The CMS edits the existing website in place: the same pages, URLs, SEO tags and structured data. Elements in `index.html` carry `data-cms` markers. At build time, published content is written into the static HTML, so visitors get plain, fast static pages.
+The CMS edits the existing website in place: the same pages, URLs, SEO tags and structured data. At build time, `scripts/export-site-data.ts` exports the published content (sanitised by `server/cms/site-data.ts`) and the Angular site pre-renders it into static HTML, so visitors get plain, fast static pages.
 
 **Workflow:** Draft → Pending review → Approved → Published, with Archived as a side state.
 
@@ -104,7 +104,7 @@ The CMS edits the existing website in place: the same pages, URLs, SEO tags and 
 - Publishers (`cms.publish`) publish approved content. An administrator who has both review and publish rights can approve and publish in one step.
 - **Scheduling:** approved content can be scheduled. The cron job publishes it on its first run after the scheduled time.
 - **Revisions:** every save and state change is kept. Restoring a revision makes it a new draft; the live site only changes when that draft is published.
-- **Preview:** "Preview draft" renders the saved draft inside the real page, with a "Preview · not published" bar and `noindex`.
+- **Preview:** "Preview draft" opens `/cms-preview/<id>`, where the Angular site renders the saved draft inside the real page, with a "Preview · not published" bar and `noindex`.
 - **Optimistic locking:** if someone else saved after you opened an entry, your save is refused rather than overwriting their work.
 - **Reset to original** restores a section's draft to the website's original content.
 - **News** (`/news/`, `/news/<slug>/`) and **Careers** (`/careers/`, `/careers/<slug>/`) pages are generated when they have published entries. Footer links appear automatically.
@@ -184,20 +184,21 @@ Coverage includes:
 ## Architecture
 
 ```
-admin/                 Admin SPA (vanilla ES modules, no build step): app.js shell, views/*, lib.js, charts.js, admin.css
+projects/admin/        Admin SPA (Angular 21, standalone components, signals, lazy pages); see its README
+projects/site/         Public website (Angular 21, pre-rendered and hydrated); legacy/ is its parity reference
 api/index.ts           The single Vercel Function (vercel.json rewrites /api/* to it); routes everything under /api to server/
 server/
   app.ts, http.ts      Router, security headers, errors
   db.ts, migrate.ts    PostgreSQL (pg) / PGlite, forward-only migrations
   auth/                rbac.ts (roles, permissions), session.ts (sessions, CSRF, rate limits)
   routes/              auth, admin, cms, data (overview, records, integrations, inquiries, careers), public (forms, webhooks, cron)
-  cms/                 schema (content model), content (validation and sanitisation), render (static baking), pages (news, careers), service (workflow)
+  cms/                 schema (content model), content (validation and sanitisation), site-data (what the site renders), render (defaults/merge), upgrades, service (workflow)
   integrations/        types (capabilities), adapters (REST per platform and a mock), http-client, normalize, references, sync, webhooks, registry
   reporting/           metrics (pure calculations), dataset (scope, live SQL aggregates, demo)
   media/               storage (Vercel Blob or local), service (validation, WebP, encrypted documents)
 db/migrations/         0001_admin_core, 0002_cms, 0003_integrations
-scripts/               build-site (bakes CMS content into dist/), dev-server, migrate, create-admin, check-site
+scripts/               build-site, export-site-data, check-parity, dev-server, migrate, create-admin, check-site
 tests/, e2e/           Vitest and Playwright
 ```
 
-**Build:** `npm run build` copies the public files into `dist/` (an allowlist, so server code is never published). If `DATABASE_URL` is set it runs migrations and writes the published CMS content into the pages. If the database is unavailable, the committed pages are published unchanged, so a CMS problem can never take the website down.
+**Build:** `npm run build` runs migrations (when `DATABASE_URL` is set), exports the published CMS content, pre-renders the Angular site and builds the admin into `dist/`, plus the static assets (an allowlist, so server code is never published). If the database is unavailable, the built-in content is used, so a CMS problem can never take the website down.

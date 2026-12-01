@@ -141,7 +141,7 @@ export const SECTIONS: SectionDef[] = [
             title: 'Rendering All Available Services.',
             description: 'A platform where users can discover, request and access different services. SUSKII Errands connects people who need services with individuals and businesses offering those services.',
             features: ['Request different services', 'Discover available service providers', 'Browse service categories', 'Connect customers with service providers', 'Service discovery and booking'].map((value) => ({ value })),
-            note: 'The SUSKII Errands website and apps are not public yet. We’ll share the links here when they launch.',
+            note: 'SUSKII Errands is now available on Android. The iOS app is coming soon, and we’ll share the link here when it launches.',
             banner: null,
         },
     },
@@ -227,7 +227,7 @@ export const SECTIONS: SectionDef[] = [
             title: 'Frequently asked questions',
             items: [
                 { question: 'What is SUSKII?', answer: 'SUSKII is a technology company and the parent brand of SUSKII Marketplace, SUSKII Errands and SUSKII Travel &amp; Tours. Each is an independent platform within the SUSKII ecosystem.' },
-                { question: 'Which SUSKII platforms can I use today?', answer: 'SUSKII Marketplace is live on the web at <a href="https://suskii.com/" target="_blank" rel="noopener">suskii.com</a> and on Android via <a href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener">Google Play</a>. SUSKII Errands is coming soon, and SUSKII Travel &amp; Tours is in development.' },
+                { question: 'Which SUSKII platforms can I use today?', answer: 'SUSKII Marketplace is live on the web at <a href="https://suskii.com/" target="_blank" rel="noopener">suskii.com</a> and on Android via <a href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener">Google Play</a>. SUSKII Errands is available on Android via <a href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener">Google Play</a>, with the iOS app coming soon. SUSKII Travel &amp; Tours is in development.' },
                 { question: 'Is there an iPhone app?', answer: 'Not yet. SUSKII Marketplace for iOS is coming soon. Until then, iPhone users can use the Marketplace on the web at suskii.com.' },
                 { question: 'Where is SUSKII available?', answer: 'SUSKII Marketplace is currently available in Nigeria and Rwanda, with plans to expand to more countries.' },
                 { question: 'Is SUSKII free to use?', answer: 'Creating an account and browsing products on SUSKII Marketplace is free.' },

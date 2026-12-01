@@ -1,0 +1,14 @@
+
+            <div class="container faq__layout">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Questions</p>
+                    <h2 class="section-title" id="faq-title">{{ c.t('home.faq.title') }}</h2>
+                </header>
+                <div class="faq__list reveal">@for (it of c.list('home.faq.items'); track $index) {
+                    <details class="faq__item">
+                        <summary>{{ it.question }}</summary>
+                        <p [innerHTML]="c.safe(it.answer)"></p>
+                    </details>}
+                </div>
+            </div>
+        

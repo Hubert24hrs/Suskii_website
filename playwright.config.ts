@@ -20,7 +20,7 @@ export default defineConfig({
         command: 'npx tsx scripts/dev-server.ts',
         url: `http://localhost:${PORT}/api/health`,
         reuseExistingServer: false,
-        timeout: 120_000,
+        timeout: 420_000, // the dev server builds the Angular site and admin before it starts
         env: { PORT: String(PORT), DATABASE_URL: 'pglite:memory', APP_ENV: 'development', ADMIN_BOOTSTRAP_TOKEN: BOOTSTRAP, SITE_ORIGIN: `http://localhost:${PORT}` },
     },
     projects: [

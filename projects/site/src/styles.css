@@ -1,0 +1,2 @@
+/* Angular's host elements add no boxes, so the page layout is exactly the legacy markup's. */
+app-root, app-root > *, app-content-layout { display: contents; }

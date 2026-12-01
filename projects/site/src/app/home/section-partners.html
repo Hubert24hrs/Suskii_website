@@ -1,0 +1,20 @@
+
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Partners</p>
+                    <h2 class="section-title" id="partners-title">{{ c.t('home.partners.title') }}</h2>
+                </header>
+                <ul class="partners__list reveal">@for (it of c.list('home.partners.items'); track $index) {
+                    <li>
+                        <a class="partner" [attr.href]="it.url" target="_blank" rel="noopener">
+                            <span class="partner__logo"><img [attr.src]="it.logo?.url" [attr.alt]="it.logo?.alt || it.name" [attr.width]="it.logo?.width && it.logo?.height ? it.logo.width : 400" [attr.height]="it.logo?.width && it.logo?.height ? it.logo.height : 200" loading="lazy"></span>
+                            <span class="partner__meta">
+                                <span class="partner__site">{{ it.domain }}<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></span>
+                                <span class="partner__role">{{ it.role }}</span>
+                            </span>
+                            <span class="sr-only">Visit {{ it.name }} (opens in a new tab)</span>
+                        </a>
+                    </li>}
+                </ul>
+            </div>
+        

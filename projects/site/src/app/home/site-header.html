@@ -1,0 +1,80 @@
+
+        <div class="container site-header__inner">
+            <a class="brand" href="#top" aria-label="SUSKII home">
+                <img class="brand__mark" src="assets/brand/suskii-logo-sm.webp" alt width="99" height="112">
+                <span class="brand__word">SUSKII</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <ul class="primary-nav__list">
+                    <li class="primary-nav__item has-menu">
+                        <button class="primary-nav__link primary-nav__trigger" type="button" aria-expanded="false" aria-controls="platforms-menu">
+                            Our Platforms
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+                        </button>
+                        <div class="mega-menu" id="platforms-menu">
+                            <a class="mega-menu__item" href="#marketplace">
+                                <span class="app-tile app-tile--market" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Marketplace</strong>
+                                    <span>Buy and sell virtually anything</span>
+                                </span>
+                                <span class="status status--live">Live</span>
+                            </a>
+                            <a class="mega-menu__item" href="#errands">
+                                <span class="app-tile app-tile--errands" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Errands</strong>
+                                    <span>Discover and request services</span>
+                                </span>
+                                <span class="status status--live">Live</span>
+                            </a>
+                            <a class="mega-menu__item" href="#travel">
+                                <span class="app-tile app-tile--travel" aria-hidden="true"><svg class="icon"><use href="#i-plane"/></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Travel &amp; Tours</strong>
+                                    <span>Travel planning, in development</span>
+                                </span>
+                                <span class="status status--dev">In dev</span>
+                            </a>
+                            <a class="mega-menu__all" href="#platforms">View all platforms <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        </div>
+                    </li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#about">About SUSKII</a></li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#ecosystem">Our Ecosystem</a></li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a class="btn btn--dark site-header__cta" href="#platforms">Get Started</a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+            </button>
+        </div>
+
+        <div class="mobile-nav" id="mobile-nav" hidden>
+            <nav class="container mobile-nav__inner" aria-label="Mobile">
+                <p class="mobile-nav__label">Our Platforms</p>
+                <a class="mobile-nav__platform" href="#marketplace">
+                    <span class="app-tile app-tile--market" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
+                    <span>SUSKII Marketplace</span><span class="status status--live">Live</span>
+                </a>
+                <a class="mobile-nav__platform" href="#errands">
+                    <span class="app-tile app-tile--errands" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                    <span>SUSKII Errands</span><span class="status status--live">Live</span>
+                </a>
+                <a class="mobile-nav__platform" href="#travel">
+                    <span class="app-tile app-tile--travel" aria-hidden="true"><svg class="icon"><use href="#i-plane"/></svg></span>
+                    <span>SUSKII Travel &amp; Tours</span><span class="status status--dev">In dev</span>
+                </a>
+                <div class="mobile-nav__links">
+                    <a href="#about">About SUSKII</a>
+                    <a href="#ecosystem">Our Ecosystem</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a class="btn btn--dark btn--block" href="#platforms">Get Started</a>
+            </nav>
+        </div>
+    

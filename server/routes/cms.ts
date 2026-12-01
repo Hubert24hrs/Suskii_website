@@ -1,24 +1,17 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { audit } from '../audit.js';
 import { requireAdmin } from '../auth/session.js';
 import { badRequest, HttpError, json, notFound, pagination, readBytes, readJson, type Router } from '../http.js';
 import { MAX_UPLOAD_BYTES, deleteMedia, uploadImage } from '../media/service.js';
 import { storageConfigured } from '../media/storage.js';
 import { COLLECTION_FIELDS, SECTIONS } from '../cms/schema.js';
-import { mergeContent, renderHome } from '../cms/render.js';
-import { renderArticle, renderJob } from '../cms/pages.js';
+import { previewSiteData } from '../cms/site-data.js';
 import {
-    type Action, createEntry, deleteEntry, draftSiteContent, getEntry, listEntries, publishedCollection, resetSection, restoreRevision, revisions,
+    type Action, createEntry, deleteEntry, getEntry, listEntries, resetSection, restoreRevision, revisions,
     saveDraft, transition, triggerRebuild,
 } from '../cms/service.js';
 import { int, oneOf, optIsoDate, optStr, slug, uuid } from '../validate.js';
 
 const ACTIONS = ['submit', 'approve', 'reject', 'publish', 'unpublish', 'schedule', 'unschedule', 'archive', 'restore'] as const satisfies readonly Action[];
-
-export async function loadTemplate(name: 'index.html'): Promise<string> {
-    return readFile(join(process.cwd(), name), 'utf8');
-}
 
 export function cmsRoutes(r: Router): void {
     r.get('/api/cms/schema', async (ctx) => {
@@ -100,28 +93,17 @@ export function cmsRoutes(r: Router): void {
         return json({ ok: true, rebuild });
     });
 
-    // Preview renders draft content inside the real page template; never cached, never indexed.
+    // Preview: the Angular site renders the draft in the browser at /cms-preview/:id (never pre-rendered,
+    // never indexed). This keeps the old preview address working.
     r.get('/api/cms/preview/:id', async (ctx) => {
+        await requireAdmin(ctx, 'cms.read');
+        return new Response(null, { status: 302, headers: { Location: `/cms-preview/${uuid(ctx.params.id)}`, 'Cache-Control': 'no-store' } });
+    });
+
+    // The draft data the preview page renders (published site with this entry's draft applied).
+    r.get('/api/cms/preview-data/:id', async (ctx) => {
         const { db } = await requireAdmin(ctx, 'cms.read');
-        const entry = await getEntry(db, uuid(ctx.params.id));
-        let html: string;
-        if (entry.collection === 'section') {
-            const content = mergeContent(await draftSiteContent(db, entry.id));
-            const news = await publishedCollection(db, 'news');
-            const jobs = await publishedCollection(db, 'job');
-            html = renderHome(await loadTemplate('index.html'), content, { preview: { label: entry.title }, newsCount: news.length, jobsCount: jobs.length, contactForm: true });
-        } else if (entry.collection === 'news') {
-            html = renderArticle(entry.key, entry.draft, { preview: true });
-        } else {
-            html = renderJob(entry.key, entry.draft, { preview: true, applyEnabled: false });
-        }
-        return new Response(html, {
-            headers: {
-                'Content-Type': 'text/html; charset=utf-8',
-                'Content-Security-Policy': "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'self'; form-action 'none'",
-                'X-Frame-Options': 'SAMEORIGIN',
-            },
-        });
+        return json(await previewSiteData(db, uuid(ctx.params.id)), { headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
     });
 
     r.post('/api/cms/rebuild', async (ctx) => {

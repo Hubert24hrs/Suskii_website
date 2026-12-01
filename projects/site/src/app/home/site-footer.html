@@ -1,0 +1,66 @@
+
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <a class="brand brand--light" href="#top" aria-label="SUSKII home">
+                        <img class="brand__mark" src="assets/brand/suskii-logo-sm.webp" alt width="99" height="112" loading="lazy">
+                        <span class="brand__word">SUSKII</span>
+                    </a>
+                    <p>{{ c.t('site.footer.description') }}</p>
+                    <ul class="social social--footer">@for (s of c.social(); track s.key) {
+                        <li><a [attr.href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="'SUSKII on ' + s.label"><svg class="icon icon--sm" aria-hidden="true"><use [attr.href]="'#i-' + s.key"/></svg></a></li>}
+                    </ul>
+                </div>
+
+                <nav class="site-footer__col" aria-label="Platforms">
+                    <h2>Platforms</h2>
+                    <ul>
+                        <li><a href="https://suskii.com/" target="_blank" rel="noopener">SUSKII Marketplace</a></li>
+                        <li><a href="#errands">SUSKII Errands</a></li>
+                        <li><a href="#travel">SUSKII Travel &amp; Tours <span class="tag">In dev</span></a></li>
+                        <li><a href="https://suskii.com/referral" target="_blank" rel="noopener">Marketplace referral program</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="site-footer__col" aria-label="App downloads">
+                    <h2>Get the apps</h2>
+                    <ul>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener">Marketplace for Android</a></li>
+                        <li><span class="muted">Marketplace for iOS · Coming soon</span></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener">Errands for Android</a></li>
+                        <li><span class="muted">Errands for iOS · Coming soon</span></li>
+                        <li><span class="muted">Travel &amp; Tours apps · In development</span></li>
+                    </ul>
+                </nav>
+
+                <nav class="site-footer__col" aria-label="Company">
+                    <h2>Company</h2>
+                    <ul>
+                        <li><a href="#about">About SUSKII</a></li>
+                        <li><a href="#ecosystem">Our Ecosystem</a></li>
+                        <li><a href="#why">Why SUSKII</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                    @if (c.flags().newsCount) {
+                        <li><a href="/news/">News</a></li>}@if (c.flags().jobsCount) {
+                        <li><a href="/careers/">Careers</a></li>}</ul>
+                </nav>
+
+                <div class="site-footer__col">
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a [attr.href]="c.fmt(attrs[0])">{{ c.t('site.contact.email') }}</a></li>
+                        <li><a target="_blank" rel="noopener" [attr.href]="c.fmt(attrs[1])">{{ c.t('site.contact.officeFooter') }}</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p>© <span>{{ year }}</span> <span>{{ c.t('site.footer.copyrightName') }}</span>. All rights reserved.</p>
+                <ul class="site-footer__legal">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    

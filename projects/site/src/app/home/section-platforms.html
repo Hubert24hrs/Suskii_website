@@ -1,0 +1,235 @@
+
+            <div class="container">
+                <header class="section-head section-head--center reveal">
+                    <p class="eyebrow">{{ c.t('home.platforms.eyebrow') }}</p>
+                    <h2 class="section-title" id="platforms-title">{{ c.t('home.platforms.title') }}</h2>
+                    <p class="section-lead">{{ c.t('home.platforms.lead') }}</p>
+                </header>
+            </div>
+
+            <!-- ─── Marketplace ─── -->
+            <article class="platform platform--market" id="marketplace" aria-labelledby="marketplace-title">
+                <div class="container platform__layout">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--market app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Marketplace</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--live">Live</span>
+                            <span class="platform__category">{{ c.t('platform.marketplace.category') }}</span>
+                        </div>
+                        <h3 class="platform__title" id="marketplace-title">{{ c.t('platform.marketplace.title') }}</h3>
+                        <p class="platform__desc">{{ c.t('platform.marketplace.description') }}</p>
+                        <ul class="feature-list">@for (it of c.list('platform.marketplace.features'); track $index) {
+                            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>{{ it.value }}</li>}
+                        </ul>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="https://suskii.com/" target="_blank" rel="noopener">
+                                Visit SUSKII Marketplace
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
+                                <span class="sr-only">(opens in a new tab)</span>
+                            </a>
+                            <div class="store-row">
+                                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener" aria-label="Get SUSKII Marketplace on Google Play (opens in a new tab)">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span class="store-badge__text"><small>Get it on</small>Google Play</span>
+                                </a>
+                                <span class="store-badge store-badge--soon">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-apple"/></svg>
+                                    <span class="store-badge__text"><small>Coming soon</small>App Store</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="platform__visual reveal">@if (c.image('platform.marketplace.banner'); as img) {<figure class="platform__banner"><img [attr.src]="img.url" [attr.alt]="img.alt" [attr.width]="img.width && img.height ? img.width : null" [attr.height]="img.width && img.height ? img.height : null" loading="lazy"></figure>} @else {
+                        <div class="device-stage device-stage--market">
+                            <div class="phone" role="img" aria-label="Illustration of the SUSKII Marketplace app showing search, categories and product listings">
+                                <div class="phone__screen" aria-hidden="true">
+                                    <div class="ui-status"><span>9:41</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                                    <div class="ui-search ui-search--market">
+                                        <svg class="icon icon--xs"><use href="#i-search"/></svg>
+                                        <span>Search phones, homes, fashion…</span>
+                                    </div>
+                                    <div class="ui-promo">
+                                        <strong>Buy, sell &amp; connect near you</strong>
+                                        <span>Direct buyer–seller chat</span>
+                                    </div>
+                                    <div class="ui-cats">
+                                        <span><i><svg class="icon icon--xs"><use href="#i-phone"/></svg></i>Gadgets</span>
+                                        <span><i><svg class="icon icon--xs"><use href="#i-bag"/></svg></i>Fashion</span>
+                                        <span><i><svg class="icon icon--xs"><use href="#i-home"/></svg></i>Property</span>
+                                        <span><i><svg class="icon icon--xs"><use href="#i-car"/></svg></i>Vehicles</span>
+                                    </div>
+                                    <div class="ui-products">
+                                        <div class="ui-product"><img src="assets/img/laptop.webp" alt width="280" height="280" loading="lazy"><b>Laptop · 16GB / 512GB</b><small>Lagos · Fast reply</small><em>Contact seller</em></div>
+                                        <div class="ui-product"><img src="assets/img/sneaker.webp" alt width="280" height="280" loading="lazy"><b>Retro high-top sneakers</b><small>Kigali · Verified</small><em>Contact seller</em></div>
+                                        <div class="ui-product"><img src="assets/img/house.webp" alt width="280" height="280" loading="lazy"><b>4-bed modern duplex</b><small>Abuja · Direct owner</small><em>Contact seller</em></div>
+                                        <div class="ui-product"><img src="assets/img/car.webp" alt width="280" height="280" loading="lazy"><b>SUV · 2024 model</b><small>Kigali · Inspected</small><em>Contact seller</em></div>
+                                    </div>
+                                    <div class="ui-tabbar"><i class="is-active"></i><i></i><i></i><i></i></div>
+                                </div>
+                            </div>
+                            <div class="float-card float-card--tl" aria-hidden="true">
+                                <span class="float-card__icon"><svg class="icon icon--sm"><use href="#i-chat"/></svg></span>
+                                <span><strong>New message</strong><small>“Is this still available?”</small></span>
+                            </div>
+                            <div class="float-card float-card--br" aria-hidden="true">
+                                <img src="assets/img/prod-fashion-1.webp" alt width="80" height="84" loading="lazy">
+                                <span><strong>Listing published</strong><small>Visible to nearby buyers</small></span>
+                            </div>
+                        </div>
+                    }</div>
+                </div>
+            </article>
+
+            <!-- ─── Errands ─── -->
+            <article class="platform platform--errands" id="errands" aria-labelledby="errands-title">
+                <div class="container platform__layout platform__layout--flip">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--errands app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Errands</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--live">Live</span>
+                            <span class="platform__category">{{ c.t('platform.errands.category') }}</span>
+                        </div>
+                        <h3 class="platform__title" id="errands-title">{{ c.t('platform.errands.title') }}</h3>
+                        <p class="platform__desc">{{ c.t('platform.errands.description') }}</p>
+                        <ul class="feature-list">@for (it of c.list('platform.errands.features'); track $index) {
+                            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>{{ it.value }}</li>}
+                        </ul>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener">
+                                Get SUSKII Errands
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
+                                <span class="sr-only">(opens in a new tab)</span>
+                            </a>
+                            <div class="store-row">
+                                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener" aria-label="Get SUSKII Errands on Google Play (opens in a new tab)">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span class="store-badge__text"><small>Get it on</small>Google Play</span>
+                                </a>
+                                <span class="store-badge store-badge--soon">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-apple"/></svg>
+                                    <span class="store-badge__text"><small>Coming soon</small>App Store</span>
+                                </span>
+                            </div>
+                        </div>
+                        <p class="platform__note">{{ c.t('platform.errands.note') }}</p>
+                    </div>
+
+                    <div class="platform__visual reveal">@if (c.image('platform.errands.banner'); as img) {<figure class="platform__banner"><img [attr.src]="img.url" [attr.alt]="img.alt" [attr.width]="img.width && img.height ? img.width : null" [attr.height]="img.width && img.height ? img.height : null" loading="lazy"></figure>} @else {
+                        <div class="device-stage device-stage--errands">
+                            <div class="phone" role="img" aria-label="Preview illustration of the SUSKII Errands app showing service categories and a service request">
+                                <div class="phone__screen" aria-hidden="true">
+                                    <div class="ui-status"><span>9:41</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                                    <div class="ui-hello">
+                                        <small>Good morning</small>
+                                        <strong>What do you need done today?</strong>
+                                    </div>
+                                    <div class="ui-search ui-search--errands">
+                                        <svg class="icon icon--xs"><use href="#i-search"/></svg>
+                                        <span>Search services</span>
+                                    </div>
+                                    <div class="ui-services">
+                                        <span><i><svg class="icon icon--sm"><use href="#i-spark"/></svg></i>Cleaning</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-wrench"/></svg></i>Repairs</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-truck"/></svg></i>Delivery</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-scissors"/></svg></i>Beauty</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-book"/></svg></i>Tutoring</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-home"/></svg></i>Moving</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-calendar"/></svg></i>Events</span>
+                                        <span><i><svg class="icon icon--sm"><use href="#i-layers"/></svg></i>More</span>
+                                    </div>
+                                    <div class="ui-request">
+                                        <div class="ui-request__head"><strong>Home cleaning</strong><em>Request</em></div>
+                                        <div class="ui-request__row"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>Saturday · 10:00</div>
+                                        <div class="ui-request__row"><svg class="icon icon--xs"><use href="#i-pin"/></svg>Your location</div>
+                                        <div class="ui-request__providers"><i></i><i></i><i></i><span>Providers nearby</span></div>
+                                    </div>
+                                    <div class="ui-cta">Request a service</div>
+                                </div>
+                            </div>
+                            <div class="float-card float-card--tl" aria-hidden="true">
+                                <span class="float-card__icon"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>
+                                <span><strong>Request sent</strong><small>Matching you with providers</small></span>
+                            </div>
+                            <div class="float-card float-card--br" aria-hidden="true">
+                                <span class="float-card__icon"><svg class="icon icon--sm"><use href="#i-star"/></svg></span>
+                                <span><strong>Provider profiles</strong><small>Reviews &amp; categories</small></span>
+                            </div>
+                            <span class="device-stage__caption">Product preview, subject to change</span>
+                        </div>
+                    }</div>
+                </div>
+            </article>
+
+            <!-- ─── Travel & Tours ─── -->
+            <article class="platform platform--travel" id="travel" aria-labelledby="travel-title">
+                <div class="container platform__layout">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--travel app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-plane"/></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Travel &amp; Tours</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--dev">In development</span>
+                            <span class="platform__category">{{ c.t('platform.travel_tour.category') }}</span>
+                        </div>
+                        <h3 class="platform__title" id="travel-title">{{ c.t('platform.travel_tour.title') }}</h3>
+                        <p class="platform__desc">{{ c.t('platform.travel_tour.description') }}</p>
+                        <p class="platform__sublabel">Planned features</p>
+                        <ul class="feature-list feature-list--grid">@for (it of c.list('platform.travel_tour.features'); track $index) {
+                            <li><svg class="icon icon--sm" aria-hidden="true"><use [attr.href]="'#i-' + c.travelIcon($index)"/></svg>{{ it.value }}</li>}
+                        </ul>
+                        <div class="notice">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>
+                            <p [innerHTML]="c.inline('platform.travel_tour.notice')"></p>
+                        </div>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="mailto:support@suskii.com?subject=SUSKII%20Travel%20%26%20Tours%20interest">
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>
+                                Register your interest
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="platform__visual reveal">@if (c.image('platform.travel_tour.banner'); as img) {<figure class="platform__banner"><img [attr.src]="img.url" [attr.alt]="img.alt" [attr.width]="img.width && img.height ? img.width : null" [attr.height]="img.width && img.height ? img.height : null" loading="lazy"></figure>} @else {
+                        <div class="device-stage device-stage--travel">
+                            <div class="browser" role="img" aria-label="Concept illustration of SUSKII Travel and Tours planning screens for flights, hotels, car rentals and intercity travel">
+                                <div class="browser__bar" aria-hidden="true">
+                                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                                    <span class="browser__title">SUSKII Travel &amp; Tours · Concept</span>
+                                </div>
+                                <div class="browser__body" aria-hidden="true">
+                                    <div class="trip-tabs">
+                                        <span class="is-active"><svg class="icon icon--xs"><use href="#i-plane"/></svg>Flights</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-bed"/></svg>Hotels</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-car"/></svg>Cars</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-bus"/></svg>Intercity</span>
+                                    </div>
+                                    <div class="trip-form">
+                                        <div class="trip-field"><small>From</small><strong>Lagos</strong></div>
+                                        <div class="trip-swap"><svg class="icon icon--xs"><use href="#i-arrow"/></svg></div>
+                                        <div class="trip-field"><small>To</small><strong>Kigali</strong></div>
+                                        <div class="trip-field"><small>Depart</small><strong>Select date</strong></div>
+                                        <div class="trip-field"><small>Travellers</small><strong>1 adult</strong></div>
+                                        <div class="trip-go">Coming soon</div>
+                                    </div>
+                                    <div class="trip-cards">
+                                        <div class="trip-card trip-card--a"><span>Stays</span><strong>Hotels &amp; apartments</strong></div>
+                                        <div class="trip-card trip-card--b"><span>On the road</span><strong>Car rentals</strong></div>
+                                        <div class="trip-card trip-card--c"><span>City to city</span><strong>Intercity travel</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="ribbon" aria-hidden="true">In development</span>
+                            <span class="device-stage__caption">Concept design only. Bookings not yet available.</span>
+                        </div>
+                    }</div>
+                </div>
+            </article>
+        

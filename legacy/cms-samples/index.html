@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+    <!-- ─── SEO ─── -->
+    <title data-cms="site.seo.title">SUSKII — Technology connecting people to commerce, services and travel</title>
+    <meta data-cms-attr="content={site.seo.description}" name="description" content="SUSKII is the parent brand of SUSKII Marketplace, SUSKII Errands and SUSKII Travel &amp; Tours: independent digital platforms forming one connected ecosystem for everyday commerce, services and travel.">
+    <meta name="author" content="SUSKII">
+    <meta name="theme-color" content="#0A0F24">
+    <link rel="canonical" href="https://suskii-website.vercel.app/">
+
+    <!-- ─── Open Graph ─── -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://suskii-website.vercel.app/">
+    <meta property="og:site_name" content="SUSKII">
+    <meta property="og:locale" content="en_GB">
+    <meta data-cms-attr="content={site.seo.ogTitle}" property="og:title" content="SUSKII — One ecosystem for commerce, services and travel">
+    <meta data-cms-attr="content={site.seo.ogDescription}" property="og:description" content="Meet the SUSKII ecosystem: SUSKII Marketplace, SUSKII Errands and SUSKII Travel &amp; Tours.">
+    <meta data-cms-attr="content={site.seo.ogImage.url}" property="og:image" content="https://suskii-website.vercel.app/assets/og/suskii-ecosystem.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta data-cms-attr="content={site.seo.ogImageAlt}" property="og:image:alt" content="SUSKII ecosystem: Marketplace, Errands, and Travel &amp; Tours">
+
+    <!-- ─── Twitter / X ─── -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta data-cms-attr="content={site.seo.ogTitle}" name="twitter:title" content="SUSKII — One ecosystem for commerce, services and travel">
+    <meta data-cms-attr="content={site.seo.ogDescription}" name="twitter:description" content="Meet the SUSKII ecosystem: SUSKII Marketplace, SUSKII Errands and SUSKII Travel &amp; Tours.">
+    <meta data-cms-attr="content={site.seo.ogImage.url}" name="twitter:image" content="https://suskii-website.vercel.app/assets/og/suskii-ecosystem.png">
+    <meta data-cms-attr="content={site.seo.ogImageAlt}" name="twitter:image:alt" content="SUSKII ecosystem: Marketplace, Errands, and Travel &amp; Tours">
+
+    <!-- ─── Icons ─── -->
+    <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- ─── Fonts & styles ─── -->
+    <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="css/styles.css?v=2.7.0">
+
+    <!-- ─── Structured data ─── -->
+    <script type="application/ld+json" data-cms-jsonld="">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://suskii-website.vercel.app/#organization",
+          "name": "SUSKII",
+          "url": "https://suskii-website.vercel.app/",
+          "logo": "https://suskii-website.vercel.app/assets/brand/suskii-logo.png",
+          "email": "hello@suskii.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kisimenti, opposite Jollof Kigali",
+            "addressLocality": "Kigali",
+            "addressCountry": "RW"
+          },
+          "sameAs": [
+            "https://www.facebook.com/x",
+            "https://www.tiktok.com/@x"
+          ],
+          "brand": [
+            {
+              "@type": "Brand",
+              "name": "SUSKII Marketplace"
+            },
+            {
+              "@type": "Brand",
+              "name": "SUSKII Errands"
+            },
+            {
+              "@type": "Brand",
+              "name": "SUSKII Travel & Tours"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://suskii-website.vercel.app/#website",
+          "name": "SUSKII",
+          "url": "https://suskii-website.vercel.app/",
+          "publisher": {
+            "@id": "https://suskii-website.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "MobileApplication",
+          "name": "SUSKII Marketplace",
+          "operatingSystem": "Android",
+          "applicationCategory": "ShoppingApplication",
+          "url": "https://suskii.com/",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.plugz.suskii.app&hl=en_AU",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://suskii-website.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "MobileApplication",
+          "name": "SUSKII Errands",
+          "operatingSystem": "Android",
+          "applicationCategory": "LifestyleApplication",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.suskiierrands.app",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://suskii-website.vercel.app/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- ─── Icon sprite ─── -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol>
+        <symbol id="i-network" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"></path><path d="M19 17v4"></path><path d="M17 19h4"></path></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+        <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></symbol>
+        <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path><circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+        <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></symbol>
+        <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><path d="M17.5 6.5h.01"></path></symbol>
+        <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.4 2.6 2.4 4.6 5 5"></path></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></symbol>
+        <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="#4285F4" stroke="none" d="M3.61 1.81 13.79 12 3.61 22.19C3.24 21.9 3 21.4 3 20.8V3.2c0-.6.24-1.1.61-1.39Z"></path><path fill="#34A853" stroke="none" d="M3.61 1.81 13.79 12l3.31-3.31L5.1 1.8c-.6-.34-1.1-.3-1.49.01Z"></path><path fill="#EA4335" stroke="none" d="M3.61 22.19c.39.31.89.35 1.49.01l12-6.89L13.79 12Z"></path><path fill="#FBBC04" stroke="none" d="M17.1 8.69 13.79 12l3.31 3.31 3.5-2.01c1-.6 1-2 0-2.6Z"></path></symbol>
+        <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C3.96 18.38 2.92 15.57 2.92 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"></path></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ═══════════════════════ HEADER ═══════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="#top" aria-label="SUSKII home">
+                <img class="brand__mark" src="assets/brand/suskii-logo-sm.webp" alt="" width="99" height="112">
+                <span class="brand__word">SUSKII</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <ul class="primary-nav__list">
+                    <li class="primary-nav__item has-menu">
+                        <button class="primary-nav__link primary-nav__trigger" type="button" aria-expanded="false" aria-controls="platforms-menu">
+                            Our Platforms
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                        </button>
+                        <div class="mega-menu" id="platforms-menu">
+                            <a class="mega-menu__item" href="#marketplace">
+                                <span class="app-tile app-tile--market" aria-hidden="true"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Marketplace</strong>
+                                    <span>Buy and sell virtually anything</span>
+                                </span>
+                                <span class="status status--live">Live</span>
+                            </a>
+                            <a class="mega-menu__item" href="#errands">
+                                <span class="app-tile app-tile--errands" aria-hidden="true"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Errands</strong>
+                                    <span>Discover and request services</span>
+                                </span>
+                                <span class="status status--live">Live</span>
+                            </a>
+                            <a class="mega-menu__item" href="#travel">
+                                <span class="app-tile app-tile--travel" aria-hidden="true"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                                <span class="mega-menu__text">
+                                    <strong>SUSKII Travel &amp; Tours</strong>
+                                    <span>Travel planning, in development</span>
+                                </span>
+                                <span class="status status--dev">In dev</span>
+                            </a>
+                            <a class="mega-menu__all" href="#platforms">View all platforms <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+                        </div>
+                    </li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#about">About SUSKII</a></li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#ecosystem">Our Ecosystem</a></li>
+                    <li class="primary-nav__item"><a class="primary-nav__link" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a class="btn btn--dark site-header__cta" href="#platforms">Get Started</a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+            </button>
+        </div>
+
+        <div class="mobile-nav" id="mobile-nav" hidden="">
+            <nav class="container mobile-nav__inner" aria-label="Mobile">
+                <p class="mobile-nav__label">Our Platforms</p>
+                <a class="mobile-nav__platform" href="#marketplace">
+                    <span class="app-tile app-tile--market" aria-hidden="true"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                    <span>SUSKII Marketplace</span><span class="status status--live">Live</span>
+                </a>
+                <a class="mobile-nav__platform" href="#errands">
+                    <span class="app-tile app-tile--errands" aria-hidden="true"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                    <span>SUSKII Errands</span><span class="status status--live">Live</span>
+                </a>
+                <a class="mobile-nav__platform" href="#travel">
+                    <span class="app-tile app-tile--travel" aria-hidden="true"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                    <span>SUSKII Travel &amp; Tours</span><span class="status status--dev">In dev</span>
+                </a>
+                <div class="mobile-nav__links">
+                    <a href="#about">About SUSKII</a>
+                    <a href="#ecosystem">Our Ecosystem</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a class="btn btn--dark btn--block" href="#platforms">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ═══════════════════════ HERO ═══════════════════════ -->
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero__backdrop" aria-hidden="true">
+                <span class="hero__glow hero__glow--a"></span>
+                <span class="hero__glow hero__glow--b"></span>
+                <span class="hero__glow hero__glow--c"></span>
+                <span class="hero__grid"></span>
+            </div>
+
+            <div class="container hero__layout">
+                <div class="hero__copy">
+                    <p class="eyebrow-pill">
+                        <span class="eyebrow-pill__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span data-cms="home.hero.eyebrow">Edited badge &amp; more</span>
+                    </p>
+                    <h1 class="hero__title" id="hero-title">
+                        <span data-cms="home.hero.titleLead">Connecting people to</span>
+                        <span class="tint tint--market" data-cms="home.hero.titleCommerce">commerce,</span>
+                        <span class="tint tint--errands" data-cms="home.hero.titleServices">services</span> <span data-cms="home.hero.titleJoin">and</span>
+                        <span class="tint tint--travel" data-cms="home.hero.titleTravel">travel.</span>
+                    </h1>
+                    <p class="hero__lead" data-cms="home.hero.lead">Edited lead with &lt;tags&gt; &amp; "quotes".</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary btn--lg" href="#platforms">
+                            <span data-cms="home.hero.primaryCta">Explore Our Platforms</span>
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="#about" data-cms="home.hero.secondaryCta">About SUSKII</a>
+                    </div>
+                    <ul class="hero__status">
+                        <li><span class="dot dot--live" aria-hidden="true"></span>Marketplace <em>Live</em></li>
+                        <li><span class="dot dot--live" aria-hidden="true"></span>Errands <em>Live</em></li>
+                        <li><span class="dot dot--dev" aria-hidden="true"></span>Travel &amp; Tours <em>In development</em></li>
+                    </ul>
+                </div>
+
+                <div class="hero__visual" role="img" aria-label="Diagram of the SUSKII ecosystem: SUSKII at the centre, connected to Marketplace, Errands, and Travel and Tours">
+                    <div class="orbit" aria-hidden="true">
+                        <span class="orbit__ring orbit__ring--1"><i class="orbit__comet"></i></span>
+                        <span class="orbit__ring orbit__ring--2"><i class="orbit__comet"></i></span>
+                        <span class="orbit__ring orbit__ring--3"></span>
+                        <svg class="orbit__links" viewBox="0 0 400 400">
+                            <path class="orbit__link orbit__link--market" d="M200 200 L 200 50"></path>
+                            <path class="orbit__link orbit__link--errands" d="M200 200 L 330 275"></path>
+                            <path class="orbit__link orbit__link--travel" d="M200 200 L 70 275"></path>
+                        </svg>
+                        <div class="orbit__core">
+                            <img src="assets/brand/suskii-logo.webp" alt="" width="226" height="256">
+                            <span>SUSKII</span>
+                        </div>
+
+                        <div class="orbit__node orbit__node--market">
+                            <span class="app-tile app-tile--market"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                            <span class="orbit__label"><strong>Marketplace</strong><small>Buy &amp; sell</small></span>
+                        </div>
+                        <div class="orbit__node orbit__node--errands">
+                            <span class="app-tile app-tile--errands"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                            <span class="orbit__label"><strong>Errands</strong><small>Get it done</small></span>
+                        </div>
+                        <div class="orbit__node orbit__node--travel">
+                            <span class="app-tile app-tile--travel"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                            <span class="orbit__label"><strong>Travel &amp; Tours</strong><small>Go places</small></span>
+                        </div>
+
+                        <div class="orbit__chip orbit__chip--a"><svg class="icon icon--sm"><use href="#i-shield"></use></svg>Trusted standards</div>
+                        <div class="orbit__chip orbit__chip--b"><svg class="icon icon--sm"><use href="#i-users"></use></svg>People &amp; businesses</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ ECOSYSTEM ═══════════════════════ -->
+        <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow" data-cms="home.ecosystem.eyebrow">Our Ecosystem</p>
+                    <h2 class="section-title" id="ecosystem-title" data-cms="home.ecosystem.title">One parent brand. Independent platforms. A connected experience.</h2>
+                    <p class="section-lead" data-cms="home.ecosystem.lead">SUSKII is the home of a growing family of digital products. Each platform is focused on one everyday need and runs as its own product, while all of them share the same SUSKII foundations: trust, simplicity and a commitment to the communities they serve.</p>
+                </header>
+
+                <div class="eco-stack reveal">
+                    <div class="eco-stack__row eco-stack__row--platforms">
+                        <p class="eco-stack__tag">Platforms</p>
+                        <div class="eco-stack__platforms">
+                            <a class="eco-card eco-card--market" href="#marketplace">
+                                <span class="app-tile app-tile--market" aria-hidden="true"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                                <span class="eco-card__body">
+                                    <strong>Commerce</strong>
+                                    <span>SUSKII Marketplace helps people buy and sell virtually anything.</span>
+                                </span>
+                                <svg class="icon icon--sm eco-card__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                            </a>
+                            <a class="eco-card eco-card--errands" href="#errands">
+                                <span class="app-tile app-tile--errands" aria-hidden="true"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                                <span class="eco-card__body">
+                                    <strong>Services</strong>
+                                    <span>SUSKII Errands connects people who need services with people who provide them.</span>
+                                </span>
+                                <svg class="icon icon--sm eco-card__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                            </a>
+                            <a class="eco-card eco-card--travel" href="#travel">
+                                <span class="app-tile app-tile--travel" aria-hidden="true"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                                <span class="eco-card__body">
+                                    <strong>Travel</strong>
+                                    <span>SUSKII Travel &amp; Tours will bring trip planning and bookings into the ecosystem.</span>
+                                </span>
+                                <svg class="icon icon--sm eco-card__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="eco-stack__connector" aria-hidden="true"><span></span><span></span><span></span></div>
+
+                    <div class="eco-stack__row eco-stack__row--core">
+                        <p class="eco-stack__tag">SUSKII foundations</p>
+                        <div class="eco-core">
+                            <img class="eco-core__mark" src="assets/brand/suskii-logo-sm.webp" alt="" width="99" height="112" loading="lazy">
+                            <ul class="eco-core__list">
+                                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"></use></svg>Trust &amp; safety first</li>
+                                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"></use></svg>Mobile-first design</li>
+                                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"></use></svg>Built for local markets</li>
+                                <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-heart"></use></svg>Real human support</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="eco-stack__connector" aria-hidden="true"><span></span><span></span><span></span></div>
+
+                    <div class="eco-stack__row eco-stack__row--people">
+                        <p class="eco-stack__tag">The people we serve</p>
+                        <ul class="eco-people">
+                            <li>Buyers</li>
+                            <li>Sellers</li>
+                            <li>Businesses</li>
+                            <li>Service providers</li>
+                            <li>Customers</li>
+                            <li>Travellers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <ol class="journey reveal">
+                    <li class="journey__step journey__step--market">
+                        <span class="journey__num">01</span>
+                        <h3>Buy &amp; sell</h3>
+                        <p>Find what you need, or turn what you have into income, on SUSKII Marketplace.</p>
+                    </li>
+                    <li class="journey__step journey__step--errands">
+                        <span class="journey__num">02</span>
+                        <h3>Get it done</h3>
+                        <p>Find trusted help for the jobs around it, from repairs to deliveries, with SUSKII Errands.</p>
+                    </li>
+                    <li class="journey__step journey__step--travel">
+                        <span class="journey__num">03</span>
+                        <h3>Go places</h3>
+                        <p>Plan flights, stays and trips through SUSKII Travel &amp; Tours, the next chapter of the ecosystem.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ PLATFORMS ═══════════════════════ -->
+        <section class="section platforms" id="platforms" aria-labelledby="platforms-title">
+            <div class="container">
+                <header class="section-head section-head--center reveal">
+                    <p class="eyebrow" data-cms="home.platforms.eyebrow">Our Platforms</p>
+                    <h2 class="section-title" id="platforms-title" data-cms="home.platforms.title">Three platforms. Each built for one everyday need.</h2>
+                    <p class="section-lead" data-cms="home.platforms.lead">Every SUSKII platform has its own identity, team focus and product roadmap, and every one follows the same SUSKII standards.</p>
+                </header>
+            </div>
+
+            <!-- ─── Marketplace ─── -->
+            <article class="platform platform--market" id="marketplace" aria-labelledby="marketplace-title">
+                <div class="container platform__layout">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--market app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Marketplace</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--live">Live</span>
+                            <span class="platform__category" data-cms="platform.marketplace.category">Online P2P Marketplace</span>
+                        </div>
+                        <h3 class="platform__title" id="marketplace-title" data-cms="platform.marketplace.title">A market for anything salable.</h3>
+                        <p class="platform__desc" data-cms="platform.marketplace.description">An online marketplace where individuals and businesses can buy and sell virtually anything. SUSKII Marketplace is a digital market hub connecting buyers and sellers, from gadgets and fashion to property and vehicles.</p>
+                        <ul class="feature-list" data-cms-list="platform.marketplace.features"><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Buy and sell products</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Individual and business sellers</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Product discovery and search</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Marketplace listings</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Buyer and seller connections</li>
+                </ul>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="https://suskii.com/" target="_blank" rel="noopener">
+                                Visit SUSKII Marketplace
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"></use></svg>
+                                <span class="sr-only">(opens in a new tab)</span>
+                            </a>
+                            <div class="store-row">
+                                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener" aria-label="Get SUSKII Marketplace on Google Play (opens in a new tab)">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-gplay"></use></svg>
+                                    <span class="store-badge__text"><small>Get it on</small>Google Play</span>
+                                </a>
+                                <span class="store-badge store-badge--soon">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-apple"></use></svg>
+                                    <span class="store-badge__text"><small>Coming soon</small>App Store</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="platform__visual reveal" data-cms-banner="platform.marketplace.banner"><figure class="platform__banner"><img src="https://example.com/banner.webp" alt="Marketplace banner" width="1200" height="800" loading="lazy"></figure></div>
+                </div>
+            </article>
+
+            <!-- ─── Errands ─── -->
+            <article class="platform platform--errands" id="errands" aria-labelledby="errands-title">
+                <div class="container platform__layout platform__layout--flip">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--errands app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Errands</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--live">Live</span>
+                            <span class="platform__category" data-cms="platform.errands.category">Services Marketplace</span>
+                        </div>
+                        <h3 class="platform__title" id="errands-title" data-cms="platform.errands.title">Rendering All Available Services.</h3>
+                        <p class="platform__desc" data-cms="platform.errands.description">A platform where users can discover, request and access different services. SUSKII Errands connects people who need services with individuals and businesses offering those services.</p>
+                        <ul class="feature-list" data-cms-list="platform.errands.features"><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Request different services</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Discover available service providers</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Browse service categories</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Connect customers with service providers</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>Service discovery and booking</li>
+                </ul>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener">
+                                Get SUSKII Errands
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"></use></svg>
+                                <span class="sr-only">(opens in a new tab)</span>
+                            </a>
+                            <div class="store-row">
+                                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener" aria-label="Get SUSKII Errands on Google Play (opens in a new tab)">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-gplay"></use></svg>
+                                    <span class="store-badge__text"><small>Get it on</small>Google Play</span>
+                                </a>
+                                <span class="store-badge store-badge--soon">
+                                    <svg class="store-badge__logo" aria-hidden="true"><use href="#i-apple"></use></svg>
+                                    <span class="store-badge__text"><small>Coming soon</small>App Store</span>
+                                </span>
+                            </div>
+                        </div>
+                        <p class="platform__note" data-cms="platform.errands.note">SUSKII Errands is now available on Android. The iOS app is coming soon, and we’ll share the link here when it launches.</p>
+                    </div>
+
+                    <div class="platform__visual reveal" data-cms-banner="platform.errands.banner"><figure class="platform__banner"><img src="https://example.com/e.webp" alt="No size" loading="lazy"></figure></div>
+                </div>
+            </article>
+
+            <!-- ─── Travel & Tours ─── -->
+            <article class="platform platform--travel" id="travel" aria-labelledby="travel-title">
+                <div class="container platform__layout">
+                    <div class="platform__copy reveal">
+                        <div class="platform__lockup">
+                            <span class="app-tile app-tile--travel app-tile--lg" aria-hidden="true"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                            <span class="platform__name"><small>SUSKII</small>Travel &amp; Tours</span>
+                        </div>
+                        <div class="platform__meta">
+                            <span class="status status--dev">In development</span>
+                            <span class="platform__category" data-cms="platform.travel_tour.category">Travel and Tourism</span>
+                        </div>
+                        <h3 class="platform__title" id="travel-title" data-cms="platform.travel_tour.title">The next journey for the SUSKII ecosystem.</h3>
+                        <p class="platform__desc" data-cms="platform.travel_tour.description">An upcoming travel platform designed to make travel planning, bookings and tourism services accessible through the SUSKII ecosystem.</p>
+                        <p class="platform__sublabel">Planned features</p>
+                        <ul class="feature-list feature-list--grid" data-cms-list="platform.travel_tour.features"><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plane"></use></svg>Flight booking</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bed"></use></svg>Hotel reservations</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-car"></use></svg>Car rentals</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bus"></use></svg>Intercity transportation</li>
+<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-compass"></use></svg>Travel and tourism services</li>
+                </ul>
+                        <div class="notice">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+                            <p data-cms-html="platform.travel_tour.notice">Bookings open <strong>soon</strong>, see <a href="https://suskii.com" target="_blank" rel="noopener">suskii.com</a>.</p>
+                        </div>
+                        <div class="platform__actions">
+                            <a class="btn btn--brand" href="mailto:support@suskii.com?subject=SUSKII%20Travel%20%26%20Tours%20interest">
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg>
+                                Register your interest
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="platform__visual reveal" data-cms-banner="platform.travel_tour.banner">
+                        <div class="device-stage device-stage--travel">
+                            <div class="browser" role="img" aria-label="Concept illustration of SUSKII Travel and Tours planning screens for flights, hotels, car rentals and intercity travel">
+                                <div class="browser__bar" aria-hidden="true">
+                                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                                    <span class="browser__title">SUSKII Travel &amp; Tours · Concept</span>
+                                </div>
+                                <div class="browser__body" aria-hidden="true">
+                                    <div class="trip-tabs">
+                                        <span class="is-active"><svg class="icon icon--xs"><use href="#i-plane"></use></svg>Flights</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-bed"></use></svg>Hotels</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-car"></use></svg>Cars</span>
+                                        <span><svg class="icon icon--xs"><use href="#i-bus"></use></svg>Intercity</span>
+                                    </div>
+                                    <div class="trip-form">
+                                        <div class="trip-field"><small>From</small><strong>Lagos</strong></div>
+                                        <div class="trip-swap"><svg class="icon icon--xs"><use href="#i-arrow"></use></svg></div>
+                                        <div class="trip-field"><small>To</small><strong>Kigali</strong></div>
+                                        <div class="trip-field"><small>Depart</small><strong>Select date</strong></div>
+                                        <div class="trip-field"><small>Travellers</small><strong>1 adult</strong></div>
+                                        <div class="trip-go">Coming soon</div>
+                                    </div>
+                                    <div class="trip-cards">
+                                        <div class="trip-card trip-card--a"><span>Stays</span><strong>Hotels &amp; apartments</strong></div>
+                                        <div class="trip-card trip-card--b"><span>On the road</span><strong>Car rentals</strong></div>
+                                        <div class="trip-card trip-card--c"><span>City to city</span><strong>Intercity travel</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="ribbon" aria-hidden="true">In development</span>
+                            <span class="device-stage__caption">Concept design only. Bookings not yet available.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════════════════ WHY SUSKII ═══════════════════════ -->
+        <section class="section why" id="why" aria-labelledby="why-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow" data-cms="home.why.eyebrow">Why SUSKII</p>
+                    <h2 class="section-title" id="why-title" data-cms="home.why.title">Everyday digital services, brought together.</h2>
+                </header>
+
+                <div class="bento">
+                    <article class="bento__tile bento__tile--vision reveal">
+                        <span class="bento__icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+                        <h3 data-cms="home.why.tiles.0.title">One vision for everyday life</h3>
+                        <p data-cms="home.why.tiles.0.text">We’re building one trusted ecosystem where the services people rely on every day (shopping, help at home, getting around) are all within reach.</p>
+                        <div class="bento__visual" aria-hidden="true">
+                            <span class="app-tile app-tile--market"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                            <span class="app-tile app-tile--errands"><svg class="icon"><use href="#i-wrench"></use></svg></span>
+                            <span class="app-tile app-tile--travel"><svg class="icon"><use href="#i-plane"></use></svg></span>
+                        </div>
+                    </article>
+                    <article class="bento__tile reveal">
+                        <span class="bento__icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
+                        <h3 data-cms="home.why.tiles.1.title">Convenience</h3>
+                        <p data-cms="home.why.tiles.1.text">Every SUSKII platform shares one family of design and standards, so moving between them feels familiar from the first tap.</p>
+                    </article>
+                    <article class="bento__tile reveal">
+                        <span class="bento__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"></use></svg></span>
+                        <h3 data-cms="home.why.tiles.2.title">Accessibility</h3>
+                        <p data-cms="home.why.tiles.2.text">Mobile-first products designed for the devices and connections people actually use, and free to browse.</p>
+                    </article>
+                    <article class="bento__tile reveal">
+                        <span class="bento__icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                        <h3 data-cms="home.why.tiles.3.title">Innovation</h3>
+                        <p data-cms="home.why.tiles.3.text">Modern digital products built for local markets, from smarter discovery to new ways of requesting services and planning travel.</p>
+                    </article>
+                    <article class="bento__tile reveal">
+                        <span class="bento__icon" aria-hidden="true"><svg class="icon"><use href="#i-network"></use></svg></span>
+                        <h3 data-cms="home.why.tiles.4.title">Connectivity</h3>
+                        <p data-cms="home.why.tiles.4.text">We connect buyers with sellers, customers with service providers and travellers with journeys, creating opportunity on both sides.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+        <section class="section about" id="about" aria-labelledby="about-title">
+            <div class="container about__layout">
+                <div class="about__intro reveal">
+                    <p class="eyebrow" data-cms="home.about.eyebrow">About SUSKII</p>
+                    <h2 class="section-title" id="about-title" data-cms="home.about.title">Building useful technology for the way people live.</h2>
+                    <p class="section-lead" data-cms="home.about.lead">SUSKII started with a simple idea: a market for anything salable. Today it is growing into a family of platforms for the everyday needs that matter most: trading, getting things done and travelling. We build carefully, launch when products are ready, and put people first.</p>
+                    <dl class="about__facts">
+                        <div><dt>Platforms</dt><dd data-cms="home.about.platformsCount">3</dd></div>
+                        <div><dt>Live today</dt><dd data-cms="home.about.liveToday">Nigeria &amp; Rwanda</dd></div>
+                        <div class="about__offices" data-cms-list="home.about.offices"><dt>Office</dt><dd>Kigali, Rwanda</dd><dd class="about__soon">Accra, Ghana</dd>
+                </div>
+                    </dl>
+                </div>
+                <div class="about__pillars">
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"></use></svg></span>
+                        <h3>Our vision</h3>
+                        <p data-cms="home.about.vision">To be the trusted digital ecosystem people across Africa turn to for everyday commerce, services and travel.</p>
+                    </article>
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-target"></use></svg></span>
+                        <h3>Our mission</h3>
+                        <p data-cms="home.about.mission">To build useful, accessible platforms that connect people and businesses to opportunity, and make everyday transactions simpler, safer and closer to home.</p>
+                    </article>
+                    <article class="pillar reveal">
+                        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                        <h3>Our commitment</h3>
+                        <p data-cms="home.about.commitment">Trust and safety first. Honest communication about what is available today and what is coming next. Products shipped only when they are ready to serve people well.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FAQ ═══════════════════════ -->
+        <section class="section faq" id="faq" aria-labelledby="faq-title">
+            <div class="container faq__layout">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Questions</p>
+                    <h2 class="section-title" id="faq-title" data-cms="home.faq.title">Frequently asked questions</h2>
+                </header>
+                <div class="faq__list reveal" data-cms-list="home.faq.items">
+                    <details class="faq__item">
+                        <summary>Edited question?</summary>
+                        <p>Answer with <a href="https://suskii.com" target="_blank" rel="noopener">a link</a> &amp; <em>emphasis</em>.</p>
+                    </details>
+                    <details class="faq__item">
+                        <summary>Second?</summary>
+                        <p>Plain.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ PARTNERS ═══════════════════════ -->
+        <section class="section partners" id="partners" aria-labelledby="partners-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Partners</p>
+                    <h2 class="section-title" id="partners-title" data-cms="home.partners.title">In partnership with.</h2>
+                </header>
+                <ul class="partners__list reveal" data-cms-list="home.partners.items">
+                    <li>
+                        <a class="partner" href="https://myeyahomes.com/" target="_blank" rel="noopener">
+                            <span class="partner__logo"><img src="assets/partners/my-eya-homes.webp" alt="My Eya Homes — Estate &amp; Investments" width="373" height="240" loading="lazy"></span>
+                            <span class="partner__meta">
+                                <span class="partner__site">myeyahomes.com<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                <span class="partner__role">Partner</span>
+                            </span>
+                            <span class="sr-only">Visit My Eya Homes (opens in a new tab)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="partner" href="https://eyaautos.com/" target="_blank" rel="noopener">
+                            <span class="partner__logo"><img src="assets/partners/eya-autos.webp" alt="Eya Autos — Premium cars, global standards" width="533" height="200" loading="lazy"></span>
+                            <span class="partner__meta">
+                                <span class="partner__site">eyaautos.com<svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                <span class="partner__role">Partner</span>
+                            </span>
+                            <span class="sr-only">Visit Eya Autos (opens in a new tab)</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Contact</p>
+                    <h2 class="section-title" id="contact-title" data-cms="site.contact.title">Talk to SUSKII.</h2>
+                </header>
+                <div class="contact__grid">
+                    <a class="contact-card reveal" href="mailto:hello@suskii.com" data-cms-attr="href=mailto:{site.contact.email}">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+                        <span class="contact-card__label">Email</span>
+                        <strong data-cms="site.contact.email">hello@suskii.com</strong>
+                        <span class="contact-card__hint" data-cms="site.contact.emailHint">Support, partnerships and press</span>
+                    </a>
+                    <a class="contact-card reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali%20Kisimenti%2C%20Opposite%20Jollof%20Kigali" target="_blank" rel="noopener" data-cms-attr="href={site.contact.mapsUrl}">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+                        <span class="contact-card__label">Office</span>
+                        <strong data-cms="site.contact.officeTitle">Kisimenti, Kigali</strong>
+                        <span class="contact-card__hint" data-cms="site.contact.officeHint">Opposite Jollof Kigali · Open in Google Maps</span>
+                    </a>
+                    <div class="contact-card contact-card--social reveal">
+                        <span class="contact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-network"></use></svg></span>
+                        <span class="contact-card__label">Follow SUSKII</span>
+                        <ul class="social" data-cms-list="site.social"><li><a href="https://www.facebook.com/x" target="_blank" rel="noopener" aria-label="SUSKII on Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+<li><a href="https://www.tiktok.com/@x" target="_blank" rel="noopener" aria-label="SUSKII on TikTok"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+                </ul>
+                    </div>
+                </div>
+                <div data-cms-slot="contact-form">
+                <form class="contact-form reveal" action="/api/public/inquiries" method="post" data-contact-form="" novalidate="">
+                    <h3 class="contact-form__title">Send us a message</h3>
+                    <div class="contact-form__grid">
+                        <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required="" maxlength="120"></label>
+                        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required="" maxlength="254"></label>
+                        <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+                        <label class="field"><span>Topic</span>
+                            <select name="topic">
+                                <option value="general">General</option>
+                                <option value="marketplace">SUSKII Marketplace</option>
+                                <option value="errands">SUSKII Errands</option>
+                                <option value="travel_tour">SUSKII Travel &amp; Tours</option>
+                                <option value="partnership">Partnerships</option>
+                                <option value="press">Press</option>
+                            </select>
+                        </label>
+                        <label class="field field--wide"><span>Message</span><textarea name="message" rows="5" required="" maxlength="4000"></textarea></label>
+                        <label class="contact-form__trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <div class="contact-form__actions">
+                        <button class="btn btn--dark" type="submit">Send message</button>
+                        <p class="contact-form__status" role="status" aria-live="polite"></p>
+                    </div>
+                </form></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <a class="brand brand--light" href="#top" aria-label="SUSKII home">
+                        <img class="brand__mark" src="assets/brand/suskii-logo-sm.webp" alt="" width="99" height="112" loading="lazy">
+                        <span class="brand__word">SUSKII</span>
+                    </a>
+                    <p data-cms="site.footer.description">SUSKII is a technology company building digital platforms that connect people and businesses to commerce, services and travel.</p>
+                    <ul class="social social--footer" data-cms-list="site.social"><li><a href="https://www.facebook.com/x" target="_blank" rel="noopener" aria-label="SUSKII on Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+<li><a href="https://www.tiktok.com/@x" target="_blank" rel="noopener" aria-label="SUSKII on TikTok"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+                </ul>
+                </div>
+
+                <nav class="site-footer__col" aria-label="Platforms">
+                    <h2>Platforms</h2>
+                    <ul>
+                        <li><a href="https://suskii.com/" target="_blank" rel="noopener">SUSKII Marketplace</a></li>
+                        <li><a href="#errands">SUSKII Errands</a></li>
+                        <li><a href="#travel">SUSKII Travel &amp; Tours <span class="tag">In dev</span></a></li>
+                        <li><a href="https://suskii.com/referral" target="_blank" rel="noopener">Marketplace referral program</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="site-footer__col" aria-label="App downloads">
+                    <h2>Get the apps</h2>
+                    <ul>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.plugz.suskii.app&amp;hl=en_AU" target="_blank" rel="noopener">Marketplace for Android</a></li>
+                        <li><span class="muted">Marketplace for iOS · Coming soon</span></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.suskiierrands.app" target="_blank" rel="noopener">Errands for Android</a></li>
+                        <li><span class="muted">Errands for iOS · Coming soon</span></li>
+                        <li><span class="muted">Travel &amp; Tours apps · In development</span></li>
+                    </ul>
+                </nav>
+
+                <nav class="site-footer__col" aria-label="Company">
+                    <h2>Company</h2>
+                    <ul data-cms-company-links="">
+                        <li><a href="#about">About SUSKII</a></li>
+                        <li><a href="#ecosystem">Our Ecosystem</a></li>
+                        <li><a href="#why">Why SUSKII</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                    
+                        <li><a href="/news/">News</a></li>
+                        <li><a href="/careers/">Careers</a></li></ul>
+                </nav>
+
+                <div class="site-footer__col">
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a href="mailto:hello@suskii.com" data-cms-attr="href=mailto:{site.contact.email}" data-cms="site.contact.email">hello@suskii.com</a></li>
+                        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kigali%20Kisimenti%2C%20Opposite%20Jollof%20Kigali" target="_blank" rel="noopener" data-cms-attr="href={site.contact.mapsUrl}" data-cms="site.contact.officeFooter">Kisimenti, Kigali, Rwanda</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p>© <span data-year="">2026</span> <span data-cms="site.footer.copyrightName">SUSKII</span>. All rights reserved.</p>
+                <ul class="site-footer__legal">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js?v=2.7.0" defer=""></script>
+
+
+</body></html>

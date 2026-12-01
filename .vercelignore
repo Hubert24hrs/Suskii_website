@@ -8,3 +8,7 @@ tests
 e2e
 playwright-report
 test-results
+legacy
+dist-angular
+.angular
+out-tsc

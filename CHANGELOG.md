@@ -2,6 +2,20 @@
 
 All notable changes to the SUSKII website. Dates are UTC.
 
+## 4.0.0 — 2026-12-01: Angular rebuild; SUSKII Errands on Google Play
+
+- **SUSKII Errands is live on Android.** Every Errands mention links to its Google Play listing (https://play.google.com/store/apps/details?id=com.suskiierrands.app):
+  - status "Live" in the platforms menu, mobile menu, hero and platform showcase; Google Play badges; footer "Get the apps"
+  - the FAQ and the platform note say Errands is on Android with iOS coming soon
+  - JSON-LD gains a `MobileApplication` entry for SUSKII Errands
+  - CMS content already in the database is upgraded once, on the next migration, only where the original wording is still unchanged, so admin edits are never overwritten (`server/cms/upgrades.ts`)
+- **The public website is rebuilt in Angular 21** (`projects/site`) with no feature changes:
+  - every page is pre-rendered to static HTML and hydrated; same URLs, markup, CSS, SEO tags, structured data and behaviour
+  - CMS content is exported to JSON at build time (`scripts/export-site-data.ts`) and rendered by Angular instead of being patched into HTML; the CMS draft preview is now the `/cms-preview/:id` route
+  - the previous static pages are kept in `legacy/` as the reference. `npm run test:parity` compares the head, JSON-LD and body markup of every page, including frozen CMS samples (News, Careers, edited content); Playwright compares behaviour and screenshots
+- **The admin is rebuilt in Angular 21** (`projects/admin`): standalone components, signals, lazy-loaded pages, the same pages, permissions, URLs and styles. The API is unchanged.
+- **Tooling:** `npm run dev` builds both apps and rebuilds the site after a CMS publish; new `dev:site`, `dev:admin` and `test:parity` scripts; `typecheck` covers both Angular projects.
+
 ## 3.0.3 — 2026-11-06: break-glass password recovery
 
 - **Added `npm run admin:hash-password`** and an `ADMIN_RECOVERY_EMAIL` / `ADMIN_RECOVERY_PASSWORD_HASH` build step.
