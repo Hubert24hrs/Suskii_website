@@ -40,7 +40,7 @@ projects/site/    Angular website: app/home (header, 8 sections, footer), app/pa
 projects/admin/   Angular admin (see projects/admin/README.md for its architecture and conventions)
 legacy/           the legacy static pages, js/main.js and legacy/cms-samples/: REFERENCE ONLY, never deployed
 css/styles.css    public design system (shared by site and admin); assets/, favicon, robots, sitemap, referral.html
-api/index.ts      the only Vercel Function; vercel.json rewrites /api/:path* to it
+api/index.ts      the only Vercel Function; vercel.json routes /api and /api/* to it
 server/           app.ts + http.ts (router), db.ts (pg | PGlite), migrate.ts, auth/, routes/, cms/, integrations/,
                   reporting/, media/, mail.ts, audit.ts, notify.ts, jobs.ts
 db/migrations/    forward-only SQL (0001_admin_core, 0002_cms, 0003_integrations)
@@ -76,7 +76,8 @@ docs/             ADMIN.md (features, roles, security), INTEGRATIONS.md (platfor
 
 ## Vercel gotchas (learned the hard way)
 
-- **Functions:** `api/[...path].ts` matches only **one** path segment on Vercel. Keep the single `api/index.ts` plus the `/api/:path*` → `/api` rewrite. `tests/bundle.test.ts` guards this.
+- **Functions:** `api/[...path].ts` matches only **one** path segment on Vercel. Keep the single `api/index.ts` plus the `^/api(?:/(.*))?$` → `/api` route. `tests/bundle.test.ts` guards this.
+- **Routing uses `routes`, not `rewrites`/`headers`:** Vercel's static builder detects Angular from `package.json` and appends a catch-all that serves the homepage with status 200 for every unknown URL (even `/assets/missing.png`). This happened in production on 2026-12-01. The `routes` in `vercel.json` hold the security headers and rewrites, and end with a route that serves `404.html` with status 404, which wins over the builder's catch-all. `tests/bundle.test.ts` simulates the routing; keep its cases passing.
 - **ES modules:** Vercel's function loader can't `require()` ES modules, although local Node 22 can. `sanitize-html` 2.18 pulls ESM-only `htmlparser2` 12, so `package.json` overrides it to `^10.1.0`. A test loads the API with `--no-experimental-require-module`; keep it.
 - **Node and test tooling:**
   - `engines.node` is pinned to `24.x`. A `>=` range makes Vercel pick the newest major.

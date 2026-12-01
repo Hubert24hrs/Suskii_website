@@ -40,9 +40,7 @@ describe('browser bundles', () => {
     });
 
     it('the admin is never indexed and cannot be framed', () => {
-        const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
-        const admin = cfg.headers.find((h: any) => h.source.startsWith('/admin'));
-        const get = (k: string) => admin.headers.find((x: any) => x.key === k)?.value;
+        const get = (k: string) => route('/admin/users').headers[k];
         expect(get('X-Robots-Tag')).toMatch(/noindex/);
         expect(get('X-Frame-Options')).toBe('DENY');
         expect(get('Content-Security-Policy')).toMatch(/frame-ancestors 'none'/);
@@ -71,7 +69,38 @@ describe('vercel.json routing', () => {
         const fns = Object.keys(cfg.functions);
         expect(fns).toEqual(['api/index.ts']);
         expect(existsSync(fns[0])).toBe(true);
-        expect(cfg.rewrites[0]).toEqual({ source: '/api/:path*', destination: '/api' });
-        expect(cfg.crons.every((c: any) => c.path.startsWith('/api/'))).toBe(true);
+        for (const p of ['/api', '/api/health', '/api/cms/entries/1/publish']) expect(route(p)).toMatchObject({ dest: '/api', status: 200 });
+        expect(cfg.crons.every((c: any) => route(c.path).dest === '/api')).toBe(true);
+    });
+
+    // Vercel's static builder detects Angular from package.json and appends a catch-all that would serve the
+    // homepage (status 200) for every unknown URL. Explicit routes keep the legacy behaviour: 404.html, status 404.
+    it('serves real pages, the admin app, previews, and 404 for everything else', () => {
+        const files = new Set(['/index.html', '/privacy.html', '/404.html', '/admin/index.html', '/admin/main-ABC.js', '/css/styles.css', '/news/index.html']);
+        expect(route('/', files)).toMatchObject({ dest: '/index.html', status: 200 });
+        expect(route('/privacy.html', files)).toMatchObject({ dest: '/privacy.html', status: 200 });
+        expect(route('/news/', files)).toMatchObject({ dest: '/news/index.html', status: 200 });
+        for (const p of ['/admin', '/admin/', '/admin/overview', '/admin/cms?entry=1']) expect(route(p, files)).toMatchObject({ dest: '/admin/index.html', status: 200 });
+        expect(route('/admin/main-ABC.js', files)).toMatchObject({ dest: '/admin/main-ABC.js', status: 200 });
+        expect(route('/cms-preview/abc', files)).toMatchObject({ dest: '/index.csr.html', status: 200 });
+        for (const p of ['/does-not-exist', '/news/missing/', '/assets/nope.png', '/admin/missing.js', '/careers']) expect(route(p, files)).toMatchObject({ dest: '/404.html', status: 404 });
+        expect(route('/cms-preview/abc').headers['X-Robots-Tag']).toMatch(/noindex/);
+        expect(route('/main-ABC123.js').headers['Cache-Control']).toMatch(/immutable/);
+        expect(route('/').headers['X-Frame-Options']).toBe('SAMEORIGIN');
     });
 });
+
+/** Minimal model of Vercel's routing for vercel.json `routes`: header routes, filesystem, then the first match. */
+function route(url: string, files = new Set<string>()): { dest: string; status: number; headers: Record<string, string> } {
+    const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
+    const path = url.split('?')[0];
+    const headers: Record<string, string> = {};
+    const all = cfg.routes as any[];
+    const fsAt = all.findIndex((r) => r.handle === 'filesystem');
+    for (const r of all.slice(0, fsAt)) if (new RegExp(r.src).test(path)) Object.assign(headers, r.headers);
+    const fileFor = (p: string) => (files.has(p) ? p : files.has(`${p.replace(/\/$/, '')}/index.html`) ? `${p.replace(/\/$/, '')}/index.html` : null);
+    const hit = fileFor(path);
+    if (hit) return { dest: hit, status: 200, headers };
+    for (const r of all.slice(fsAt + 1)) if (new RegExp(r.src).test(path)) return { dest: r.dest, status: r.status ?? 200, headers };
+    return { dest: '', status: 404, headers };
+}

@@ -43,7 +43,7 @@ assets/partners/      Partner logos (My Eya Homes, Eya Autos)
 assets/images/        Apple touch icon
 favicon.ico, site.webmanifest, robots.txt, sitemap.xml
 scripts/check-site.mjs  Zero-dependency site validator (see Testing)
-vercel.json           Build, function, cron, rewrites, security headers and asset caching
+vercel.json           Build, function, cron, routes (rewrites, 404), security headers and asset caching
 api/, server/, db/    Admin API, CMS, integrations, reporting; SQL migrations
 scripts/*.ts          build-site (exports CMS data, builds both Angular apps into dist/), check-parity,
                       dev-server, migrate, create-admin
